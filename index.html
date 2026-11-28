@@ -174,7 +174,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 .data-warning{padding:12px 14px;border:1px solid var(--line);background:var(--surface-soft);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.8;margin:0}
 @media(max-width:410px){.view-tab{font-size:12px;padding:11px 5px}.view-tab-count{margin:0}.data-summary{gap:5px}.data-tile strong{font-size:19px}.data-upload{font-size:12px}}
 
-/* v1.1.0 · Motion & touch refinement; content/algorithm unchanged. */
+/* v1.2.0 · Motion & touch refinement; content/algorithm unchanged. */
 .overline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .version-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;letter-spacing:.035em;text-transform:none;font-size:11px;font-weight:750;line-height:1;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);padding:6px 9px;box-shadow:0 2px 7px rgba(67,86,142,.04);font-variant-numeric:tabular-nums}
 .version-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -214,10 +214,39 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
  .ripple{display:none!important}
 }
 
+/* v1.2.0: Overview disclosure motion, fully symmetrical open/close. */
+.chapter-section,.overview-card{contain:layout style}
+.chapter-section>summary,.overview-card>summary{
+ position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ transition:background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.chapter-section>summary:hover,.overview-card>summary:hover{background:var(--accent-soft)}
+.chapter-section>summary:active,.overview-card>summary:active{background:var(--accent-soft)}
+.chapter-section>summary:focus-visible,.overview-card>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.chapter-section>summary::after{transition:transform .28s cubic-bezier(.2,.8,.2,1),color .2s}
+.overview-card>summary{padding:8px 6px;margin:-5px -6px;border-radius:11px;align-items:center}
+.overview-card>summary::after{content:'⌄';color:var(--muted);font-size:15px;flex:0 0 auto;margin-left:2px;line-height:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.overview-card[open]>summary::after{transform:rotate(180deg);color:var(--accent)}
+.overview-card[open]>summary{color:var(--text)}
+.overview-detail{transform-origin:top center}
+.overview-grade-reset{transition:color .18s ease,transform .16s ease,opacity .16s ease}
+.overview-grade-reset:hover{color:var(--accent)}
+.overview-grade-reset:active{transform:scale(.98);opacity:.7}
+.overview-action{transition:background-color .18s ease,transform .16s ease,box-shadow .18s ease}
+.overview-action:hover{box-shadow:0 5px 15px rgba(63,85,196,.09);background:var(--accent-soft)}
+.overview-recent input,.data-choice input{transition:transform .17s ease,filter .17s ease}
+.overview-recent input:active,.data-choice input:active{transform:scale(.88)}
+.overview-search input{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.chapter-section>summary,.overview-card>summary{user-select:none;-webkit-user-select:none}
+@media(prefers-reduced-motion:reduce){
+ .chapter-section>summary,.overview-card>summary,.chapter-section>summary::after,.overview-card>summary::after,
+ .overview-action,.overview-grade-reset,.overview-recent input,.data-choice input{transition:none!important}
+}
+
 </style>
 </head>
 <body><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.1.0 · 2026-11-28 更新">v1.1.0</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">99 道题 · 7 个章节 · 近期新增 30 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.2.0 · 2026-11-28 更新">v1.2.0</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">99 道题 · 7 个章节 · 近期新增 30 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">99</span></button>
@@ -299,7 +328,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.1.0</strong> · 2026.11.28<br>翻面与点击动画优化 · 99 道题保持不变</p>
+<p class="release-info">传热学互动题库 <strong>v1.2.0</strong> · 2026.11.28<br>总览逐题展开／收起动画及交互细节修复 · 99 道题不变</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -308,7 +337,7 @@ const CHAPTERS=['基础概念','导热','非稳态导热','对流换热','凝结
 const byId=new Map(CARDS.map(c=>[c.id,c]));
 const $=id=>document.getElementById(id);
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.1.0'; // UI-only release; preserve existing localStorage key and question IDs.
+const APP_VERSION='v1.2.0'; // Animation-only release; preserve existing localStorage key, algorithm and question IDs.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
@@ -358,6 +387,61 @@ function drawRandom(reset=false){stopTimer();const options=allowed();if(!options
 function next(){stopTimer();if(forward.length){if(current)history.push({id:current.id,face});const snap=forward.pop();current=byId.get(snap.id)||null;face=snap.face;render();animateSwap('next');return;}drawRandom(false);}
 function previous(){stopTimer();if(!history.length)return;if(current)forward.push({id:current.id,face});const snap=history.pop();current=byId.get(snap.id)||null;face=snap.face;render();animateSwap('prev');}
 function flip(){stopTimer();if(!current)return;face=!face;render();}
+// Overview: preserve which items are opened when switching tabs or using search.
+const overviewOpenCards=new Set();
+const overviewClosedChapters=new Set();
+const disclosureAnimations=new Map();
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function cancelDisclosureAnimations(){
+ for(const [el,a] of disclosureAnimations){a.cancel();el.style.height='';el.style.overflow='';el.style.willChange='';}
+ disclosureAnimations.clear();
+}
+function toggleOverviewDisclosure(el){
+ const isChapter=el.classList.contains('chapter-section');
+ const key=isChapter?el.dataset.chapter:el.dataset.id;
+ const pending=el.dataset.targetOpen;
+ const currentlyOpen=pending===undefined?el.open:pending==='true';
+ const toOpen=!currentlyOpen;
+ el.dataset.targetOpen=String(toOpen);
+ if(isChapter){if(toOpen)overviewClosedChapters.delete(key);else overviewClosedChapters.add(key);}
+ else{if(toOpen)overviewOpenCards.add(key);else overviewOpenCards.delete(key);}
+ const old=disclosureAnimations.get(el);
+ const start=el.getBoundingClientRect().height;
+ if(old){old.cancel();disclosureAnimations.delete(el);}
+ // Measure natural expanded/collapsed height before the next paint.
+ el.style.height='';el.open=true;
+ const expanded=el.getBoundingClientRect().height;
+ el.open=false;
+ const collapsed=el.getBoundingClientRect().height;
+ if(reducedMotion.matches||!el.animate){
+  el.open=toOpen;el.style.overflow='';el.style.height='';el.style.willChange='';
+  delete el.dataset.targetOpen;return;
+ }
+ el.open=true;
+ el.style.height=start+'px';el.style.overflow='hidden';el.style.willChange='height';
+ const end=toOpen?expanded:collapsed;
+ const duration=isChapter?315:360;
+ const anim=el.animate([{height:start+'px'},{height:end+'px'}],
+  {duration,easing:'cubic-bezier(.23,.78,.22,1)',fill:'forwards'});
+ disclosureAnimations.set(el,anim);
+ if(!isChapter){
+  const body=el.querySelector(':scope > .overview-detail');
+  if(body){
+   // WAAPI finishes both open and close before the details element is actually closed.
+   body.getAnimations().forEach(a=>a.cancel());
+   body.animate(toOpen?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0px)'}]:
+    [{opacity:1,transform:'translateY(0px)'},{opacity:0,transform:'translateY(-6px)'}],
+    {duration:toOpen?280:210,easing:'ease-out'});
+  }
+ }
+ anim.finished.then(()=>{
+  if(disclosureAnimations.get(el)!==anim)return;
+  disclosureAnimations.delete(el);
+  anim.cancel();el.open=toOpen;
+  el.style.height='';el.style.overflow='';el.style.willChange='';
+  delete el.dataset.targetOpen;
+ }).catch(()=>{});
+}
 function setTab(which){
  const overview=which==='overview',data=which==='data';
  $('view-study').hidden=overview||data;$('view-overview').hidden=!overview;$('view-data').hidden=!data;
@@ -368,17 +452,17 @@ function setTab(which){
 }
 function renderOverview(){
  const term=$('overview-search').value.trim().toLowerCase();const recentOnly=$('overview-recent').checked;
- const root=$('overview-list');root.replaceChildren();
+ const root=$('overview-list');cancelDisclosureAnimations();root.replaceChildren();
  let shown=0;
  for(const ch of CHAPTERS){
   const pool=CARDS.filter(c=>c.ch===ch&&(!recentOnly||c.r)&&(!term||(c.q+' '+c.a).toLowerCase().includes(term)));
   if(!pool.length)continue;
   shown+=pool.length;
-  const chapter=document.createElement('details');chapter.className='chapter-section';chapter.open=true;
+  const chapter=document.createElement('details');chapter.className='chapter-section';chapter.dataset.chapter=ch;chapter.open=!overviewClosedChapters.has(ch);
   const summ=document.createElement('summary');const chname=document.createElement('span');chname.textContent=ch;
   const n=document.createElement('span');n.className='chapter-count';n.textContent=pool.length+'题';summ.append(chname,n);chapter.append(summ);
   pool.forEach((card,index)=>{
-    const item=document.createElement('details');item.className='overview-card';
+    const item=document.createElement('details');item.className='overview-card';item.dataset.id=card.id;item.open=overviewOpenCards.has(card.id);
     const line=document.createElement('summary');
     const num=document.createElement('span');num.className='item-no';num.textContent=String(index+1).padStart(2,'0');
     const name=document.createElement('span');name.className='item-name';name.textContent=card.q;
@@ -489,6 +573,13 @@ document.addEventListener('keydown',e=>{
  else if(face&&['1','2','3'].includes(e.key)){({1:'wrong',2:'fuzzy',3:'known'})[e.key]&&$(({1:'wrong',2:'fuzzy',3:'known'})[e.key]).click();}
 });
 $('overview-list').addEventListener('click',e=>{
+ const summary=e.target.closest('summary');
+ if(summary&&$('overview-list').contains(summary)){
+  const disclosure=summary.parentElement;
+  if(disclosure&&disclosure.matches('details.chapter-section,details.overview-card')){
+   e.preventDefault();toggleOverviewDisclosure(disclosure);return;
+  }
+ }
  const rating=e.target.closest('button[data-grade][data-id]');
  if(rating){updateOverviewGrade(rating.dataset.id,rating.dataset.grade);return;}
  const jump=e.target.closest('button.overview-action[data-id]');if(jump)jumpToCard(jump.dataset.id);
@@ -501,7 +592,7 @@ $('flip').addEventListener('click',flip);$('prev').addEventListener('click',prev
 for(const rating of ['wrong','fuzzy','known'])$(rating).addEventListener('click',()=>{if(!current||!face)return;stopTimer();progress[current.id]=rating;save();render();showToast({wrong:'已标记：不会',fuzzy:'已标记：模糊',known:'已标记：掌握'}[rating]);advanceTimer=setTimeout(()=>{advanceTimer=null;next();},320);});
 // Delegated press feedback also covers dynamically rendered overview rating buttons.
 document.addEventListener('pointerdown',e=>{
- const btn=e.target.closest('.btn,.view-tab,.overview-grade,.overview-action');
+ const btn=e.target.closest('.btn,.view-tab,.overview-grade,.overview-action,.overview-grade-reset,.overview-card>summary,.chapter-section>summary');
  if(!btn||btn.disabled||e.button>0||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const rect=btn.getBoundingClientRect(),size=Math.max(rect.width,rect.height);
  const ripple=document.createElement('span');ripple.className='ripple';
