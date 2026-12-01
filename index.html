@@ -574,7 +574,7 @@ select:focus-visible,.overview-search input:focus{
 </style>
 </head>
 <body><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.7.0 · 2026-11-29 更新">v1.7.0</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.7.0 · 2026-12-01 更新">v1.7.0</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -665,7 +665,7 @@ const CHAPTERS=['基础概念','导热','非稳态导热','对流换热','凝结
 const byId=new Map(CARDS.map(c=>[c.id,c]));
 const $=id=>document.getElementById(id);
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.7.0'; // Revise TH105 question and answer; preserve IDs, frequencies and storage key.
+const APP_VERSION='v1.7.0'; // Aurora Motion visual release; all question content and rating storage preserved.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
