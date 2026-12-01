@@ -821,10 +821,49 @@ select:focus-visible,.overview-search input:focus{
 @media(prefers-reduced-motion:reduce){
  .aurora-scene .aurora-blob{will-change:auto!important;animation:none!important}
 }
+
+/* v1.8.1 — Stable practice meta: the presence or absence of tags cannot move the card. */
+.practice-top{
+  position:relative;
+  display:block;
+  min-height:105px;
+  margin-bottom:12px;
+  padding:0 3px;
+  overflow-anchor:none;
+}
+.practice-top>div:first-child{min-width:0;width:100%}
+.practice-top .eyebrow{
+  display:block;height:20px;line-height:20px;
+  padding-right:111px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.practice-top .index{
+  position:absolute;top:0;right:3px;line-height:20px;
+}
+.practice-top .chips{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,34px);
+  column-gap:8px;row-gap:7px;
+  margin-top:10px;max-width:330px;
+}
+.practice-top .chips>.chip{
+  justify-self:start;align-self:center;
+  min-width:0;max-width:100%;margin:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.practice-top .chips>.chip:nth-child(1){grid-column:1;grid-row:1}
+.practice-top .chips>.chip:nth-child(2){grid-column:2;grid-row:1}
+.practice-top .chips>.chip:nth-child(3){grid-column:1;grid-row:2}
+.practice-top .chips>.chip:nth-child(4){grid-column:2;grid-row:2}
+@media(max-width:360px){
+ .practice-top .chips{column-gap:6px}
+ .practice-top .chips>.chip{padding-inline:7px;font-size:10px}
+}
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.0 · 2026-12-01 更新">v1.8.0</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.1 · 2026-12-01 更新">v1.8.1</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -906,7 +945,7 @@ select:focus-visible,.overview-search input:focus{
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.8.0</strong> · 2026.12.01<br>修复切题动画重复播放；浅色模式新增三层可见的动态蓝紫青极光背景，题目和学习记录不变</p>
+<p class="release-info">传热学互动题库 <strong>v1.8.1</strong> · 2026.12.01<br>固定练习区标签为两行布局，切换题型时卡片和上下题按钮不再跳位；题目与学习记录不变</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -920,7 +959,7 @@ const cardsByChapter=new Map(CHAPTERS.map(ch=>[ch,CARDS.filter(c=>c.ch===ch)]));
 const elementCache=Object.create(null);
 const $=id=>elementCache[id]||(elementCache[id]=document.getElementById(id));
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.8.0'; // Aurora Motion visual release; all question content and rating storage preserved.
+const APP_VERSION='v1.8.1'; // Aurora Motion visual release; all question content and rating storage preserved.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
