@@ -1094,6 +1094,7 @@ function setTab(which){
  const tabs=document.querySelector('.view-tabs');
  if(tabs)tabs.style.setProperty('--tab-offset',({study:'0px',overview:'calc(100% + 8px)',data:'calc(200% + 16px)'})[which]||'0px');
  const overview=which==='overview',data=which==='data';
+ if(!overview&&overviewSearchTimer){clearTimeout(overviewSearchTimer);overviewSearchTimer=0;}
  $('view-study').hidden=overview||data;$('view-overview').hidden=!overview;$('view-data').hidden=!data;
  for(const name of ['study','overview','data']){
   const btn=$('tab-'+name),on=name===which;btn.classList.toggle('active',on);btn.setAttribute('aria-selected',String(on));
@@ -1182,7 +1183,7 @@ function refreshOverview(delay=0){
  if(overviewSearchTimer){clearTimeout(overviewSearchTimer);overviewSearchTimer=0;}
  if($('view-overview').hidden)return;
  if(delay){
-  overviewSearchTimer=setTimeout(()=>{overviewSearchTimer=0;renderOverview();},delay);
+  overviewSearchTimer=setTimeout(()=>{overviewSearchTimer=0;if(!$('view-overview').hidden)renderOverview();},delay);
  }else renderOverview();
 }
 $('overview-search').addEventListener('input',()=>refreshOverview(120));
