@@ -174,7 +174,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 .data-warning{padding:12px 14px;border:1px solid var(--line);background:var(--surface-soft);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.8;margin:0}
 @media(max-width:410px){.view-tab{font-size:12px;padding:11px 5px}.view-tab-count{margin:0}.data-summary{gap:5px}.data-tile strong{font-size:19px}.data-upload{font-size:12px}}
 
-/* v1.6.5 · Motion & touch refinement; content/algorithm unchanged. */
+/* v1.6.6 · Motion & touch refinement; content/algorithm unchanged. */
 .overline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .version-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;letter-spacing:.035em;text-transform:none;font-size:11px;font-weight:750;line-height:1;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);padding:6px 9px;box-shadow:0 2px 7px rgba(67,86,142,.04);font-variant-numeric:tabular-nums}
 .version-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -214,7 +214,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
  .ripple{display:none!important}
 }
 
-/* v1.6.5: Overview disclosure motion, fully symmetrical open/close. */
+/* v1.6.6: Overview disclosure motion, fully symmetrical open/close. */
 .chapter-section,.overview-card{contain:layout style}
 .chapter-section>summary,.overview-card>summary{
  position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
@@ -244,7 +244,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 }
 
 
-/* v1.6.5: audited 2000-2026 exam-frequency labels; both types. */
+/* v1.6.6: audited 2000-2026 exam-frequency labels; both types. */
 .audit-link{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px dashed currentColor}
 .audit-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .overview-frequency-source{font-size:12px;line-height:1.7;color:var(--muted);padding:7px 0 13px;word-break:break-word}
@@ -254,7 +254,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 .term-freq-chip{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 @media(max-width:600px){.item-freq{margin-left:5px;font-size:10px;padding:2px 5px}}
 
-/* v1.6.5 · mobile-first rating and navigation tactile feedback */
+/* v1.6.6 · mobile-first rating and navigation tactile feedback */
 .ratings .btn{isolation:isolate;gap:7px;transform-origin:center;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .24s,box-shadow .24s}
 .ratings .btn .grade-mark{display:inline-block;font-size:17px;line-height:1;transform-origin:center;transition:transform .2s ease}
 .ratings .btn.rating-selected{animation:none;box-shadow:inset 0 0 0 1px currentColor,0 5px 18px rgba(45,56,95,.11)}
@@ -283,10 +283,27 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 @keyframes htCardReturn{from{opacity:.48;transform:translate3d(-23px,5px,0) scale(.982)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @media(max-width:380px){.ratings .btn{gap:4px;padding-inline:3px}.ratings .btn .grade-mark{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ratings:not(.hidden) .btn,.ratings .btn.grade-confirm,.ratings .btn.grade-confirm::after,.ratings .btn.grade-confirm .grade-mark,.navigation .btn.nav-motion,.stage.swap-next,.stage.swap-prev{animation:none!important}.navigation .btn .ico{transition:none!important}}
+
+/* v1.6.6 · Persistent, unambiguous rating and animated controls reflow. */
+.chip.current-rating{font-weight:850;min-width:83px;justify-content:center;font-size:12px;border-width:1px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.chip.current-rating.new{color:var(--muted);background:var(--surface-soft);border-color:var(--line)}
+.chip.current-rating.known{color:var(--green);background:var(--green-bg);border-color:var(--green)}
+.chip.current-rating.fuzzy{color:var(--amber);background:var(--amber-bg);border-color:var(--amber)}
+.chip.current-rating.wrong{color:var(--rose);background:var(--rose-bg);border-color:var(--rose)}
+/* Keep the rating row in layout even while collapsed; this animates navigation's Y position. */
+.ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:88px;opacity:1;visibility:visible;overflow:hidden;pointer-events:auto;margin-top:12px;padding:4px 3px;transition:max-height .34s cubic-bezier(.2,.77,.2,1),margin-top .34s cubic-bezier(.2,.77,.2,1),padding-top .34s cubic-bezier(.2,.77,.2,1),padding-bottom .34s cubic-bezier(.2,.77,.2,1),opacity .22s ease,visibility 0s linear 0s}
+.ratings.hidden{display:grid;max-height:0;opacity:0;visibility:hidden;pointer-events:none;margin-top:0;padding-top:0;padding-bottom:0;transition:max-height .3s cubic-bezier(.2,.77,.2,1),margin-top .3s cubic-bezier(.2,.77,.2,1),padding-top .3s,padding-bottom .3s,opacity .16s ease,visibility 0s linear .3s}
+.ratings:not(.hidden){animation:none}
+.ratings .btn.rating-selected{font-weight:900;box-shadow:0 0 0 2px currentColor,0 6px 15px rgba(0,0,0,.14);border-width:1px}
+.ratings .btn.rating-known.rating-selected{background:#246b53;border-color:#246b53;color:#fff}
+.ratings .btn.rating-fuzzy.rating-selected{background:#855a14;border-color:#855a14;color:#fff}
+.ratings .btn.rating-wrong.rating-selected{background:#aa4051;border-color:#aa4051;color:#fff}
+.ratings .btn.rating-selected::before{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px rgba(255,255,255,.15);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ratings,.ratings.hidden,.chip.current-rating{transition:none!important}.ratings .btn.rating-selected{animation:none!important}}
 </style>
 </head>
 <body><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.6.5 · 2026-11-29 更新">v1.6.5</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.6.6 · 2026-11-29 更新">v1.6.6</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -319,7 +336,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 </section>
 <section class="practice" aria-label="抽认卡练习">
  <div class="practice-top">
-   <div><div class="eyebrow" id="chapter-label">全部章节 · 名词解释</div><div class="chips"><span class="chip" id="kind-label">名词解释</span><span class="chip recent" id="recent-label" hidden>✦ 近期新增</span><span class="chip term-freq-chip" id="freq-label" hidden></span></div></div>
+   <div><div class="eyebrow" id="chapter-label">全部章节 · 名词解释</div><div class="chips"><span class="chip" id="kind-label">名词解释</span><span class="chip recent" id="recent-label" hidden>✦ 近期新增</span><span class="chip term-freq-chip" id="freq-label" hidden></span><span class="chip current-rating new" id="current-rating" aria-live="polite">当前：未评级</span></div></div>
    <div class="index"><b id="draw-num">01</b> <span id="draw-suffix">/ 本轮抽题</span></div>
  </div>
  <div class="stage" id="stage"><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="点击翻转抽认卡" aria-pressed="false">
@@ -368,7 +385,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.6.5</strong> · 2026.11.29<br>TH105按2025年简答第5题更新，精简为两种方法的优点、缺点及适用场景；原ID与考频保留</p>
+<p class="release-info">传热学互动题库 <strong>v1.6.6</strong> · 2026.11.29<br>TH105按2025年简答第5题更新，精简为两种方法的优点、缺点及适用场景；原ID与考频保留</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -377,7 +394,7 @@ const CHAPTERS=['基础概念','导热','非稳态导热','对流换热','凝结
 const byId=new Map(CARDS.map(c=>[c.id,c]));
 const $=id=>document.getElementById(id);
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.6.5'; // Revise TH105 question and answer; preserve IDs, frequencies and storage key.
+const APP_VERSION='v1.6.6'; // Revise TH105 question and answer; preserve IDs, frequencies and storage key.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
@@ -401,7 +418,10 @@ function render(){
  $('prev').disabled=history.length===0;$('next').disabled=available.length===0&&forward.length===0;
  $('next').innerHTML=forward.length?'返回下一题 <span class="ico">›</span>':'随机下一题 <span class="ico">›</span>';
  $('rating-bar').classList.toggle('hidden',!face||!current);
- if(!current){$('chapter-label').textContent='当前范围';$('kind-label').textContent='暂无可练习题目';$('recent-label').hidden=true;$('freq-label').hidden=true;$('front-text').textContent='当前筛选没有符合条件的题目';$('back-text').textContent='请选择其他练习范围或模式。';$('flashcard').classList.remove('flipped');$('flashcard').setAttribute('aria-pressed','false');return;}
+ if(!current){$('current-rating').hidden=true;$('chapter-label').textContent='当前范围';$('kind-label').textContent='暂无可练习题目';$('recent-label').hidden=true;$('freq-label').hidden=true;$('front-text').textContent='当前筛选没有符合条件的题目';$('back-text').textContent='请选择其他练习范围或模式。';$('flashcard').classList.remove('flipped');$('flashcard').setAttribute('aria-pressed','false');return;}
+ const currentGrade=grade(current),ratingChip=$('current-rating');
+ ratingChip.hidden=false;ratingChip.className='chip current-rating '+currentGrade;
+ ratingChip.textContent=({new:'当前：未评级',known:'✓ 已掌握',fuzzy:'◑ 模糊',wrong:'✕ 不会'})[currentGrade];
  $('chapter-label').textContent=current.ch;
  $('kind-label').textContent=current.k;
  $('recent-label').hidden=!current.r;
