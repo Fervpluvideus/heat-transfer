@@ -174,7 +174,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 .data-warning{padding:12px 14px;border:1px solid var(--line);background:var(--surface-soft);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.8;margin:0}
 @media(max-width:410px){.view-tab{font-size:12px;padding:11px 5px}.view-tab-count{margin:0}.data-summary{gap:5px}.data-tile strong{font-size:19px}.data-upload{font-size:12px}}
 
-/* v1.6.4 · Motion & touch refinement; content/algorithm unchanged. */
+/* v1.6.5 · Motion & touch refinement; content/algorithm unchanged. */
 .overline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .version-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;letter-spacing:.035em;text-transform:none;font-size:11px;font-weight:750;line-height:1;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);padding:6px 9px;box-shadow:0 2px 7px rgba(67,86,142,.04);font-variant-numeric:tabular-nums}
 .version-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -214,7 +214,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
  .ripple{display:none!important}
 }
 
-/* v1.6.4: Overview disclosure motion, fully symmetrical open/close. */
+/* v1.6.5: Overview disclosure motion, fully symmetrical open/close. */
 .chapter-section,.overview-card{contain:layout style}
 .chapter-section>summary,.overview-card>summary{
  position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
@@ -244,7 +244,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 }
 
 
-/* v1.6.4: audited 2000-2026 exam-frequency labels; both types. */
+/* v1.6.5: audited 2000-2026 exam-frequency labels; both types. */
 .audit-link{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px dashed currentColor}
 .audit-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .overview-frequency-source{font-size:12px;line-height:1.7;color:var(--muted);padding:7px 0 13px;word-break:break-word}
@@ -253,10 +253,40 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
 .item-freq.zero{background:var(--surface-soft);color:var(--muted);border:1px solid var(--line);padding:1px 6px}
 .term-freq-chip{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 @media(max-width:600px){.item-freq{margin-left:5px;font-size:10px;padding:2px 5px}}
+
+/* v1.6.5 · mobile-first rating and navigation tactile feedback */
+.ratings .btn{isolation:isolate;gap:7px;transform-origin:center;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .24s,box-shadow .24s}
+.ratings .btn .grade-mark{display:inline-block;font-size:17px;line-height:1;transform-origin:center;transition:transform .2s ease}
+.ratings .btn.rating-selected{animation:none;box-shadow:inset 0 0 0 1px currentColor,0 5px 18px rgba(45,56,95,.11)}
+.ratings .btn::after{content:"";position:absolute;inset:0;border:2px solid currentColor;border-radius:inherit;pointer-events:none;opacity:0;transform:scale(.92)}
+.ratings:not(.hidden) .btn{animation:htGradeEnter .29s cubic-bezier(.18,.8,.22,1) both}
+.ratings:not(.hidden) .btn:nth-child(2){animation-delay:35ms}
+.ratings:not(.hidden) .btn:nth-child(3){animation-delay:70ms}
+.ratings:not(.hidden) .btn.grade-confirm{animation:htGradeTap .43s cubic-bezier(.18,.8,.2,1) both}
+.ratings .btn.grade-confirm::after{animation:htGradeHalo .43s ease-out both}
+.ratings .btn.grade-confirm .grade-mark{animation:htGradeMark .43s cubic-bezier(.17,.85,.2,1)}
+@keyframes htGradeEnter{from{opacity:0;transform:translateY(9px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes htGradeTap{0%{transform:translateY(0) scale(1)}35%{transform:translateY(2px) scale(.95)}70%{transform:translateY(-2px) scale(1.035)}100%{transform:translateY(0) scale(1)}}
+@keyframes htGradeHalo{0%{opacity:.28;transform:scale(.95)}100%{opacity:0;transform:scale(1.13)}}
+@keyframes htGradeMark{0%,100%{transform:scale(1)}45%{transform:scale(.84)}72%{transform:scale(1.23)}}
+.navigation .btn{transform-origin:center;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .22s,border-color .22s,box-shadow .22s}
+.navigation .btn .ico{transition:transform .19s cubic-bezier(.2,.8,.2,1)}
+.navigation #prev{--nav-direction:-5px}
+.navigation #next{--nav-direction:5px}
+.navigation #prev:active:not(:disabled) .ico{transform:translateX(-4px)}
+.navigation #next:active:not(:disabled) .ico{transform:translateX(4px)}
+.navigation .btn.nav-motion{animation:htNavTap .34s cubic-bezier(.16,.75,.2,1) both}
+@keyframes htNavTap{0%{transform:translate3d(0,0,0) scale(1)}38%{transform:translate3d(var(--nav-direction,0px),2px,0) scale(.97)}100%{transform:translate3d(0,0,0) scale(1)}}
+.stage.swap-next{animation:htCardAdvance .34s cubic-bezier(.16,.8,.2,1) both}
+.stage.swap-prev{animation:htCardReturn .34s cubic-bezier(.16,.8,.2,1) both}
+@keyframes htCardAdvance{from{opacity:.48;transform:translate3d(23px,5px,0) scale(.982)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes htCardReturn{from{opacity:.48;transform:translate3d(-23px,5px,0) scale(.982)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(max-width:380px){.ratings .btn{gap:4px;padding-inline:3px}.ratings .btn .grade-mark{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ratings:not(.hidden) .btn,.ratings .btn.grade-confirm,.ratings .btn.grade-confirm::after,.ratings .btn.grade-confirm .grade-mark,.navigation .btn.nav-motion,.stage.swap-next,.stage.swap-prev{animation:none!important}.navigation .btn .ico{transition:none!important}}
 </style>
 </head>
 <body><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.6.4 · 2026-11-29 更新">v1.6.4</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.6.5 · 2026-11-29 更新">v1.6.5</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -296,7 +326,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
    <div class="face front"><div class="card-symbol" aria-hidden="true">✦</div><div class="face-caption">QUESTION</div><div class="question" id="front-text">正在准备题目…</div><div class="card-hint">先独立回忆，再点击翻面</div></div>
    <div class="face back"><div class="face-caption">REFERENCE ANSWER · 参考答案</div><div class="answer" id="back-text"></div><div class="card-foot">↻ 点击卡片返回题目</div></div>
  </div></div>
- <div class="ratings hidden" id="rating-bar"><button class="btn rating-wrong" id="wrong">✕ 不会</button><button class="btn rating-fuzzy" id="fuzzy">◑ 模糊</button><button class="btn rating-known" id="known">✓ 掌握</button></div>
+ <div class="ratings hidden" id="rating-bar" aria-label="本题掌握程度"><button class="btn rating-known" id="known" type="button" aria-pressed="false"><span class="grade-mark" aria-hidden="true">✓</span><span>掌握</span></button><button class="btn rating-fuzzy" id="fuzzy" type="button" aria-pressed="false"><span class="grade-mark" aria-hidden="true">◑</span><span>模糊</span></button><button class="btn rating-wrong" id="wrong" type="button" aria-pressed="false"><span class="grade-mark" aria-hidden="true">✕</span><span>不会</span></button></div>
  <div class="navigation"><button class="btn" id="prev" disabled><span class="ico">‹</span> 上一题</button><button class="btn" id="flip"><span class="ico">↻</span> 翻转</button><button class="btn primary" id="next">随机下一题 <span class="ico">›</span></button></div>
  <div class="footer" id="hint">同一道题在章节、全部章节与近期新增中共用自评记录。「上一题」可撤销误跳并恢复翻面状态；题库总览可查看全题目与答案。学习记录保存在此浏览器，可在「学习记录」页面导出／导入备份。</div>
 </section>
@@ -338,7 +368,7 @@ select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px v
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.6.4</strong> · 2026.11.29<br>TH105按2025年简答第5题更新，精简为两种方法的优点、缺点及适用场景；原ID与考频保留</p>
+<p class="release-info">传热学互动题库 <strong>v1.6.5</strong> · 2026.11.29<br>TH105按2025年简答第5题更新，精简为两种方法的优点、缺点及适用场景；原ID与考频保留</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -347,7 +377,7 @@ const CHAPTERS=['基础概念','导热','非稳态导热','对流换热','凝结
 const byId=new Map(CARDS.map(c=>[c.id,c]));
 const $=id=>document.getElementById(id);
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.6.4'; // Revise TH105 question and answer; preserve IDs, frequencies and storage key.
+const APP_VERSION='v1.6.5'; // Revise TH105 question and answer; preserve IDs, frequencies and storage key.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
@@ -382,7 +412,7 @@ function render(){
    : '2000—2026年（2009年缺卷）未匹配到直接考查该'+(current.k==='简答题'?'简答知识点':'名词概念')+'的题目';
  $('front-text').textContent=current.q;$('back-text').textContent=current.a;
  $('flashcard').classList.toggle('flipped',face);$('flashcard').setAttribute('aria-pressed',String(face));
- for(const rating of ['wrong','fuzzy','known'])$(''+rating).classList.toggle('rating-selected',grade(current)===rating);
+ for(const rating of ['wrong','fuzzy','known']){const btn=$(rating),selected=grade(current)===rating;btn.classList.toggle('rating-selected',selected);btn.setAttribute('aria-pressed',String(selected));}
 }
 function restart(){stopTimer();queue=[];history=[];forward=[];draws=0;current=null;face=false;drawRandom(true);}
 function drawRandom(reset=false){stopTimer();const options=allowed();if(!options.length){if(current&&!reset)history.push({id:current.id,face});current=null;face=false;render();return;}
@@ -502,7 +532,7 @@ function renderOverview(){
     const panel=document.createElement('div');panel.className='overview-rating';panel.dataset.ratingFor=card.id;
     const label=document.createElement('div');label.className='overview-rating-title';label.textContent='修改掌握程度';
     const actions=document.createElement('div');actions.className='overview-rating-actions';
-    for(const [value,title] of [['wrong','✕ 不会'],['fuzzy','◑ 模糊'],['known','✓ 掌握']]){
+    for(const [value,title] of [['known','✓ 掌握'],['fuzzy','◑ 模糊'],['wrong','✕ 不会']]){
       const btn=document.createElement('button');btn.type='button';btn.className='overview-grade'+(grade(card)===value?' selected':'');btn.dataset.id=card.id;btn.dataset.grade=value;
       btn.setAttribute('aria-pressed',String(grade(card)===value));btn.textContent=title;actions.append(btn);
     }
@@ -594,7 +624,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'){e.preventDefault();previous();}
  else if(e.key==='ArrowRight'){e.preventDefault();next();}
  else if(e.key===' '&&e.target===document.body){e.preventDefault();flip();}
- else if(face&&['1','2','3'].includes(e.key)){({1:'wrong',2:'fuzzy',3:'known'})[e.key]&&$(({1:'wrong',2:'fuzzy',3:'known'})[e.key]).click();}
+ else if(face&&['1','2','3'].includes(e.key)){({1:'known',2:'fuzzy',3:'wrong'})[e.key]&&$(({1:'known',2:'fuzzy',3:'wrong'})[e.key]).click();}
 });
 $('overview-list').addEventListener('click',e=>{
  const summary=e.target.closest('summary');
@@ -612,8 +642,24 @@ for(const [v,t] of [['all','全部章节 · 109题'],...CHAPTERS.map(ch=>[ch,ch+
 for(const id of ['chapter','kind','mode'])$(id).addEventListener('change',restart);
 $('flashcard').addEventListener('click',flip);
 $('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
-$('flip').addEventListener('click',flip);$('prev').addEventListener('click',previous);$('next').addEventListener('click',next);
-for(const rating of ['wrong','fuzzy','known'])$(rating).addEventListener('click',()=>{if(!current||!face)return;stopTimer();progress[current.id]=rating;save();render();showToast({wrong:'已标记：不会',fuzzy:'已标记：模糊',known:'已标记：掌握'}[rating]);advanceTimer=setTimeout(()=>{advanceTimer=null;next();},320);});
+$('flip').addEventListener('click',flip);
+function restartButtonMotion(el,cssClass){el.classList.remove(cssClass);void el.offsetWidth;el.classList.add(cssClass);}
+for(const id of ['prev','next']){
+ const btn=$(id);btn.addEventListener('animationend',e=>{if(e.target===btn&&e.animationName==='htNavTap')btn.classList.remove('nav-motion');});
+}
+$('prev').addEventListener('click',()=>{if($('prev').disabled)return;restartButtonMotion($('prev'),'nav-motion');previous();});
+$('next').addEventListener('click',()=>{if($('next').disabled)return;restartButtonMotion($('next'),'nav-motion');next();});
+for(const rating of ['known','fuzzy','wrong']){
+ const btn=$(rating);
+ btn.addEventListener('animationend',e=>{if(e.target===btn&&e.animationName==='htGradeTap')btn.classList.remove('grade-confirm');});
+ btn.addEventListener('click',()=>{
+  if(!current||!face)return;
+  stopTimer();progress[current.id]=rating;save();render();
+  restartButtonMotion(btn,'grade-confirm');
+  showToast({wrong:'已标记：不会',fuzzy:'已标记：模糊',known:'已标记：掌握'}[rating]);
+  advanceTimer=setTimeout(()=>{advanceTimer=null;next();},450);
+ });
+}
 // Delegated press feedback also covers dynamically rendered overview rating buttons.
 document.addEventListener('pointerdown',e=>{
  const btn=e.target.closest('.btn,.view-tab,.overview-grade,.overview-action,.overview-grade-reset,.overview-card>summary,.chapter-section>summary');
