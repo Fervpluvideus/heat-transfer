@@ -1055,7 +1055,7 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 <h3 class="draw-subtitle">低频题目（最多5道）</h3><ul class="draw-low-list" id="draw-low-list"></ul>
 <p class="draw-note">仅随机抽卡计数；翻面、评级、历史前后跳转及总览指定题目不重复计数。未抽题获得最多30%的权重补偿，不强制遍历。</p>
 <div class="data-buttons"><button type="button" class="btn data-action" id="reset-draw-counts">重置抽卡统计</button></div></div>
-  <div class="data-group"><h2>版本更新记录</h2><p>查看传热卡自独立网站上线以来的版本历史。</p><div class="data-buttons"><button type="button" class="btn data-action" id="release-history-open">查看版本更新记录</button></div></div>
+  <div class="data-group"><h2>版本更新记录</h2><p>查看传热卡自初代离线抽认卡以来的版本历史。</p><div class="data-buttons"><button type="button" class="btn data-action" id="release-history-open">查看版本更新记录</button></div></div>
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级和抽卡统计仅存在你的设备中。</p>
  </div>
 </section>
@@ -1573,7 +1573,12 @@ restart();
 // Release procedure: bump APP_VERSION and prepend a dated entry on every published update.
 // Keep this history and CHANGELOG.md synchronized. The notification key is independent of ratings.
 const RELEASE_HISTORY=[
- ["v1.9","2026-12-03","智能抽卡与学习分析","五种模式均使用有放回随机抽样，在基础权重上为低抽取次数题目增加最多30%的覆盖补偿；本地累计抽取次数，学习记录新增覆盖率、次数分布及章节分析，备份兼容旧版；优化正反面翻转及切题显示。"],
+ [
+  "v1.9",
+  "2026-12-03",
+  "智能抽卡与学习分析",
+  "五种模式均使用有放回随机抽样，在基础权重上为低抽取次数题目增加最多30%的覆盖补偿；本地累计抽取次数，学习记录新增覆盖率、次数分布及章节分析，备份兼容旧版；优化正反面翻转及切题显示。"
+ ],
  [
   "v1.8.5",
   "2026-12-03",
@@ -1737,10 +1742,64 @@ const RELEASE_HISTORY=[
   "简化表面及局部对流换热系数定义。"
  ],
  [
-  "初始上线",
+  "v1.0.0",
   "2026-11-28",
   "独立网站发布",
-  "99道题，支持分章节练习与本地学习记录。"
+  "99道题，支持分章节练习与本地学习记录。首次 GitHub 上线，版本号为追溯补编。"
+ ],
+ [
+  "v0.8",
+  "2026-11-23",
+  "99题离线版",
+  "据早期对话检索记录，题库扩充至99题；11月28日的仓库初始提交可确认上线时已有99题，11月23日的独立网页原件尚未找到。"
+ ],
+ [
+  "v0.7",
+  "2026-11-11",
+  "92题完整互动网页版",
+  "分章节、题型筛选、随机抽题、错题强化及未评级练习。"
+ ],
+ [
+  "v0.6",
+  "2026-10-28 至 2026-10-31",
+  "92题完整题库",
+  "扩充至92道去重题目，近期新增23道；题库文件标注10月28日创建，资料库文件记录为10月31日。"
+ ],
+ [
+  "v0.5",
+  "2026-10-28",
+  "82题版与近期新增筛选",
+  "增加1题，新增题共13道；全部、原章节及近期新增共享题目ID和评级。"
+ ],
+ [
+  "v0.4",
+  "2026-10-27",
+  "81题分章节版",
+  "保留前75题，增加6道凝结与沸腾题，支持错题强化。"
+ ],
+ [
+  "v0.3",
+  "2026-10-27",
+  "75题分章节版",
+  "保留原69题，增加6道教材名词解释，建立七章分类体系。"
+ ],
+ [
+  "v0.2.1",
+  "2026-10-08",
+  "69题笔记修订版",
+  "按个人笔记修订参考答案，保留69题离线练习形式。"
+ ],
+ [
+  "v0.2",
+  "2026-10-08",
+  "69题正式离线版",
+  "经过四轮核对定稿；69道已审核题目，名词解释与简答题混合随机练习。"
+ ],
+ [
+  "v0.1",
+  "2026-10-08",
+  "初代互动抽认卡",
+  "首个已找到的离线互动网页，实现随机抽题、翻面、自评、本地存储和记录导入导出。"
  ]
 ];
 const RELEASE_SEEN_KEY='heat-transfer-release-seen:'+APP_VERSION;
@@ -1763,14 +1822,14 @@ function renderReleaseHistory(){
   const row=document.createElement('article');row.className='release-entry';
   const meta=document.createElement('div');meta.className='release-entry-meta';
   const v=document.createElement('span');v.className='release-entry-version';v.textContent=version;
-  const dt=document.createElement('time');dt.className='release-entry-date';dt.dateTime=date;dt.textContent=date;
+  const dt=document.createElement('time');dt.className='release-entry-date';if(/^\d{4}-\d{2}-\d{2}$/.test(date))dt.dateTime=date;dt.textContent=date;
   meta.append(v,dt);
   if(version===APP_VERSION){const tag=document.createElement('span');tag.className='release-now';tag.textContent='当前版本';meta.append(tag);}
   const h=document.createElement('h3');h.textContent=title;
   const p=document.createElement('p');p.textContent=summary;
   row.append(meta,h,p);fragment.append(row);
  }
- const note=document.createElement('p');note.className='release-history-note';note.textContent='记录范围：2026年11月28日独立网站上线至今。更早的离线版本不在本仓库记录范围内。';fragment.append(note);
+ const note=document.createElement('p');note.className='release-history-note';note.textContent='记录范围：2026年10月8日首个可核查离线互动网页至今。v0.x 与 v1.0.0 为追溯补编编号，并非当时标注；早期历史依据资料库文件及可检索对话重建，可能存在未保留的中间版本。';fragment.append(note);
  $('release-scroll').replaceChildren(fragment);releaseBuilt=true;
 }
 function showReleaseHistory(auto=false){
