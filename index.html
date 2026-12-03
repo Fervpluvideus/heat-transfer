@@ -655,7 +655,8 @@ select:focus-visible,.overview-search input:focus{
  0%{opacity:.28;transform:translate3d(-28px,5px,0) scale(.982)}
  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
-.aurora-scene{display:none}
+.aurora-scene{display:none;--aurora-vh:1vh}
+@supports(height:100lvh){.aurora-scene{--aurora-vh:1lvh}}
 @media(prefers-color-scheme:light){
  body{
   background:linear-gradient(136deg,#dbeeff 0%,#e2e8ff 31%,#f0e0ff 65%,#d8f5f5 100%);
@@ -664,7 +665,8 @@ select:focus-visible,.overview-search input:focus{
  body::before,.page::after{display:none!important}
  .page{z-index:1}
  .aurora-scene{
-  display:block;position:fixed;inset:0;overflow:hidden;
+  display:block;position:fixed;top:0;left:0;right:0;bottom:auto;
+  height:calc(100 * var(--aurora-vh));overflow:hidden;
   pointer-events:none;z-index:0;contain:layout paint;
  }
  .aurora-blob{
@@ -673,36 +675,36 @@ select:focus-visible,.overview-search input:focus{
   will-change:transform;
  }
  .aura-sky{
-  left:-34vw;top:-25vh;width:113vw;height:90vh;
+  left:-34vw;top:calc(-25 * var(--aurora-vh));width:113vw;height:calc(90 * var(--aurora-vh));
   background:radial-gradient(ellipse,rgba(29,160,255,.55) 0%,rgba(54,166,250,.34) 36%,rgba(59,181,255,0) 75%);
   animation:htSkyFlow 12s ease-in-out infinite alternate;
  }
  .aura-violet{
-  right:-36vw;top:-18vh;width:114vw;height:91vh;
+  right:-36vw;top:calc(-18 * var(--aurora-vh));width:114vw;height:calc(91 * var(--aurora-vh));
   background:radial-gradient(ellipse,rgba(153,86,246,.48) 0%,rgba(175,114,253,.32) 38%,rgba(169,118,255,0) 76%);
   animation:htVioletFlow 15s ease-in-out infinite alternate;
  }
  .aura-mint{
-  left:-27vw;bottom:-31vh;width:113vw;height:88vh;
+  left:-27vw;bottom:calc(-31 * var(--aurora-vh));width:113vw;height:calc(88 * var(--aurora-vh));
   background:radial-gradient(ellipse,rgba(38,206,202,.48) 0%,rgba(63,212,211,.25) 38%,rgba(84,221,215,0) 76%);
   animation:htMintFlow 18s ease-in-out infinite alternate;
  }
  .panel,.face,.view-tabs{position:relative}
 }
 @keyframes htSkyFlow{
- 0%{transform:translate3d(-9vw,-3vh,0) scale(.95)}
- 50%{transform:translate3d(20vw,14vh,0) scale(1.1)}
- 100%{transform:translate3d(47vw,35vh,0) scale(1.03)}
+ 0%{transform:translate3d(-11vw,calc(-4 * var(--aurora-vh)),0) scale(.95)}
+ 50%{transform:translate3d(24vw,calc(17 * var(--aurora-vh)),0) scale(1.1)}
+ 100%{transform:translate3d(56vw,calc(42 * var(--aurora-vh)),0) scale(1.03)}
 }
 @keyframes htVioletFlow{
- 0%{transform:translate3d(7vw,-6vh,0) scale(.94)}
- 48%{transform:translate3d(-17vw,13vh,0) scale(1.09)}
- 100%{transform:translate3d(-44vw,29vh,0) scale(1.04)}
+ 0%{transform:translate3d(8vw,calc(-7 * var(--aurora-vh)),0) scale(.94)}
+ 48%{transform:translate3d(-20vw,calc(16 * var(--aurora-vh)),0) scale(1.09)}
+ 100%{transform:translate3d(-53vw,calc(35 * var(--aurora-vh)),0) scale(1.04)}
 }
 @keyframes htMintFlow{
- 0%{transform:translate3d(-10vw,6vh,0) scale(1)}
- 53%{transform:translate3d(14vw,-16vh,0) scale(1.07)}
- 100%{transform:translate3d(43vw,-35vh,0) scale(1)}
+ 0%{transform:translate3d(-12vw,calc(7 * var(--aurora-vh)),0) scale(1)}
+ 53%{transform:translate3d(17vw,calc(-19 * var(--aurora-vh)),0) scale(1.07)}
+ 100%{transform:translate3d(52vw,calc(-42 * var(--aurora-vh)),0) scale(1)}
 }
 @media(max-width:600px) and (prefers-color-scheme:light){
  .aura-sky{left:-51vw;width:130vw;animation-duration:13s}
@@ -719,13 +721,13 @@ select:focus-visible,.overview-search input:focus{
 
 /* v1.8.0 · Deep Aurora: dark mode gets the same visible, moving layered illumination as light mode. */
 @media(prefers-color-scheme:dark){
- body{
-  background:linear-gradient(136deg,#090f21 0%,#131b39 35%,#1b1839 69%,#09242a 100%);
- }
+ body{background:#131b39}
+ .aurora-scene{background:linear-gradient(136deg,#090f21 0%,#131b39 35%,#1b1839 69%,#09242a 100%)}
  body::before,.page::after{display:none!important}
  .page{z-index:1}
  .aurora-scene{
-  display:block;position:fixed;inset:0;overflow:hidden;
+  display:block;position:fixed;top:0;left:0;right:0;bottom:auto;
+  height:calc(100 * var(--aurora-vh));overflow:hidden;
   pointer-events:none;z-index:0;contain:layout paint;
  }
  .aurora-blob{
@@ -734,17 +736,17 @@ select:focus-visible,.overview-search input:focus{
   will-change:transform;
  }
  .aura-sky{
-  left:-34vw;top:-23vh;width:113vw;height:94vh;
+  left:-34vw;top:calc(-23 * var(--aurora-vh));width:113vw;height:calc(94 * var(--aurora-vh));
   background:radial-gradient(ellipse,rgba(34,120,246,.55) 0%,rgba(32,105,231,.35) 37%,rgba(34,102,232,0) 76%);
   animation:htSkyFlow 14s ease-in-out infinite alternate;
  }
  .aura-violet{
-  right:-38vw;top:-20vh;width:117vw;height:94vh;
+  right:-38vw;top:calc(-20 * var(--aurora-vh));width:117vw;height:calc(94 * var(--aurora-vh));
   background:radial-gradient(ellipse,rgba(135,75,246,.55) 0%,rgba(128,72,225,.35) 38%,rgba(133,81,249,0) 76%);
   animation:htVioletFlow 17s ease-in-out infinite alternate;
  }
  .aura-mint{
-  left:-31vw;bottom:-31vh;width:117vw;height:96vh;
+  left:-31vw;bottom:calc(-31 * var(--aurora-vh));width:117vw;height:calc(96 * var(--aurora-vh));
   background:radial-gradient(ellipse,rgba(16,174,191,.46) 0%,rgba(18,168,180,.29) 37%,rgba(20,173,193,0) 77%);
   animation:htMintFlow 20s ease-in-out infinite alternate;
  }
@@ -794,10 +796,9 @@ select:focus-visible,.overview-search input:focus{
 
 /* v1.8.0 · Light Aurora refinements: slightly whiter, calmer color without losing movement. */
 @media(prefers-color-scheme:light){
- body{
-  background:linear-gradient(136deg,#f0f7ff 0%,#f3f5ff 31%,#f9f3ff 66%,#eefaf9 100%);
- }
- .aurora-scene{opacity:.76}
+ body{background:#f3f5ff}
+ .aurora-scene{background:linear-gradient(136deg,#f0f7ff 0%,#f3f5ff 31%,#f9f3ff 66%,#eefaf9 100%)}
+ .aurora-scene .aurora-blob{opacity:.84}
 }
 
 /* v1.8.0 / mobile paint-cost budget, no change to card content or desktop motion */
@@ -808,13 +809,13 @@ select:focus-visible,.overview-search input:focus{
   background:radial-gradient(ellipse at center,var(--aura-indigo),transparent 75%);
   opacity:.38;
  }
- /* Three 130vw×95vh composited radial textures exhaust mobile GPU memory.
+ /* Three 130vw×calc(95 * var(--aurora-vh)) composited radial textures exhaust mobile GPU memory.
     Keep two visible moving colors, while the third remains a static tint. */
  .aurora-scene .aura-sky,.aurora-scene .aura-violet{
-  width:108vw;height:72vh;will-change:transform;
+  width:108vw;height:calc(72 * var(--aurora-vh));will-change:transform;
  }
  .aurora-scene .aura-mint{
-  width:104vw;height:65vh;animation:none;will-change:auto;
+  width:104vw;height:calc(65 * var(--aurora-vh));animation:none;will-change:auto;
  }
  .page::before{display:none}
 }
@@ -905,7 +906,7 @@ select:focus-visible,.overview-search input:focus{
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.2 · 2026-12-03 更新">v1.8.2</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.3 · 2026-12-03 更新">v1.8.3</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -987,7 +988,7 @@ select:focus-visible,.overview-search input:focus{
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.8.2</strong> · 2026.12.03<br>点击考频可查看命中年份；浮窗不影响卡片位置，题目和学习记录不变</p>
+<p class="release-info">传热学互动题库 <strong>v1.8.3</strong> · 2026.12.03<br>稳定背景光斑动画，增大流动幅度；题目和学习记录不变</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -1001,7 +1002,7 @@ const cardsByChapter=new Map(CHAPTERS.map(ch=>[ch,CARDS.filter(c=>c.ch===ch)]));
 const elementCache=Object.create(null);
 const $=id=>elementCache[id]||(elementCache[id]=document.getElementById(id));
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.8.2'; // Aurora Motion visual release; all question content and rating storage preserved.
+const APP_VERSION='v1.8.3'; // Aurora Motion visual release; all question content and rating storage preserved.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
