@@ -860,10 +860,52 @@ select:focus-visible,.overview-search input:focus{
  .practice-top .chips{column-gap:6px}
  .practice-top .chips>.chip{padding-inline:7px;font-size:10px}
 }
+
+/* v1.8.2: compact, year-only frequency popover; absolute overlay never shifts cards. */
+.practice-top{z-index:4}
+.practice-top .chips{position:relative}
+.practice-top .chips>.freq-trigger{
+  font:inherit;font-size:11px;font-weight:700;line-height:1.5;
+  cursor:pointer;appearance:none;-webkit-appearance:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:background-color .2s,border-color .2s,box-shadow .2s,transform .18s;
+}
+.practice-top .chips>.freq-trigger:hover,
+.practice-top .chips>.freq-trigger[aria-expanded="true"]{
+  background:var(--accent-soft);color:var(--accent);
+  border-color:var(--accent);box-shadow:0 5px 16px var(--halo);
+}
+.practice-top .chips>.freq-trigger:active{transform:scale(.96)}
+.practice-top .chips>.freq-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.practice-top .chips>.year-popover{
+  position:absolute;top:calc(100% + 9px);left:0;
+  z-index:30;display:flex;flex-wrap:wrap;gap:7px;
+  width:max-content;max-width:min(290px,calc(100vw - 60px));
+  padding:12px;border:1px solid var(--accent);
+  border-radius:15px;background:var(--surface);color:var(--text);
+  box-shadow:0 14px 34px rgba(9,22,54,.22),0 0 0 3px var(--accent-soft);
+  transform-origin:18% top;
+  animation:htYearPopoverIn .25s cubic-bezier(.18,.8,.2,1) both;
+}
+.year-popover .year-pill{
+  display:inline-flex;justify-content:center;align-items:center;
+  min-width:47px;padding:5px 8px;border-radius:9px;
+  background:var(--accent-soft);border:1px solid var(--line);
+  color:var(--accent);font-size:12px;font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+@keyframes htYearPopoverIn{
+  0%{opacity:0;transform:translate3d(0,-9px,0) scale(.91)}
+  70%{opacity:1;transform:translate3d(0,2px,0) scale(1.012)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@media(max-width:360px){.practice-top .chips>.freq-trigger{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.practice-top .chips>.year-popover{animation:none!important}}
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.1 · 2026-12-01 更新">v1.8.1</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.2 · 2026-12-03 更新">v1.8.2</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -896,7 +938,7 @@ select:focus-visible,.overview-search input:focus{
 </section>
 <section class="practice" aria-label="抽认卡练习">
  <div class="practice-top">
-   <div><div class="eyebrow" id="chapter-label">全部章节 · 名词解释</div><div class="chips"><span class="chip" id="kind-label">名词解释</span><span class="chip recent" id="recent-label" hidden>✦ 近期新增</span><span class="chip term-freq-chip" id="freq-label" hidden></span><span class="chip current-rating new" id="current-rating" aria-live="polite">当前：未评级</span></div></div>
+   <div><div class="eyebrow" id="chapter-label">全部章节 · 名词解释</div><div class="chips"><span class="chip" id="kind-label">名词解释</span><span class="chip recent" id="recent-label" hidden>✦ 近期新增</span><button class="chip term-freq-chip freq-trigger" id="freq-label" type="button" aria-controls="exam-years-popover" aria-expanded="false" aria-label="查看考查年份" hidden></button><span class="chip current-rating new" id="current-rating" aria-live="polite">当前：未评级</span><div class="year-popover" id="exam-years-popover" role="dialog" aria-label="考查年份" hidden></div></div></div>
    <div class="index"><b id="draw-num">01</b> <span id="draw-suffix">/ 本轮抽题</span></div>
  </div>
  <div class="stage" id="stage"><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="点击翻转抽认卡" aria-pressed="false">
@@ -911,7 +953,7 @@ select:focus-visible,.overview-search input:focus{
 <section id="view-overview" role="tabpanel" aria-labelledby="tab-overview" hidden>
  <div class="panel overview-panel">
    <div class="panel-head"><span class="dot"></span>题库总览 <span class="overview-count" id="overview-count">109 道题 · 7个章节</span></div>
-   <p class="overview-intro">按章节浏览全部109道题。点击题目可展开答案、修改评级，并同步到抽题模式。2000—2026年（2009年缺卷）考频：名词解释按名词解释题及直接考查概念的填空题统计；简答题统计直接考查同一知识点的简答、分析题及少量直接考查对应考点的填空。部分命中另行标明；未匹配记0不等于从未考查。2009年缺卷，不作为零次。 <a href="docs/2000-2026-exam-frequency.md" target="_blank" rel="noopener" class="audit-link">查看逐题核对表 ↗</a></p>
+   <p class="overview-intro">按章节浏览全部109道题。点击题目可展开答案、修改评级，并同步到抽题模式。2000—2026年考频按已收录试卷统计：名词解释含直接考查概念的填空题，简答题含直接考查相应知识点的简答、分析及部分填空题。未匹配记0不等于从未考查。 <a href="docs/2000-2026-exam-frequency.md" target="_blank" rel="noopener" class="audit-link">查看逐题核对表 ↗</a></p>
    <div class="overview-controls">
      <label class="overview-search">搜索题目或答案 <input id="overview-search" type="search" placeholder="输入关键词，筛选题库…" autocomplete="off" /></label>
      <label class="overview-recent"><input id="overview-recent" type="checkbox" /> 仅显示近期新增（40）</label>
@@ -945,7 +987,7 @@ select:focus-visible,.overview-search input:focus{
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.8.1</strong> · 2026.12.01<br>固定练习区标签为两行布局，切换题型时卡片和上下题按钮不再跳位；题目与学习记录不变</p>
+<p class="release-info">传热学互动题库 <strong>v1.8.2</strong> · 2026.12.03<br>点击考频可查看命中年份；浮窗不影响卡片位置，题目和学习记录不变</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -959,7 +1001,7 @@ const cardsByChapter=new Map(CHAPTERS.map(ch=>[ch,CARDS.filter(c=>c.ch===ch)]));
 const elementCache=Object.create(null);
 const $=id=>elementCache[id]||(elementCache[id]=document.getElementById(id));
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.8.1'; // Aurora Motion visual release; all question content and rating storage preserved.
+const APP_VERSION='v1.8.2'; // Aurora Motion visual release; all question content and rating storage preserved.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
@@ -1016,6 +1058,32 @@ function setText(id,value){
  const el=$(id),next=String(value);
  if(el.textContent!==next)el.textContent=next;
 }
+// Frequency years are sourced only from the audited per-card fy array.
+function closeYearsPopover(refocus=false){
+ const popup=$('exam-years-popover'),trigger=$('freq-label');
+ if(popup.hidden)return;
+ popup.hidden=true;trigger.setAttribute('aria-expanded','false');
+ if(refocus&&!trigger.hidden)trigger.focus();
+}
+function toggleYearsPopover(){
+ if(!current)return;
+ const popup=$('exam-years-popover'),trigger=$('freq-label');
+ if(!popup.hidden){closeYearsPopover();return;}
+ popup.replaceChildren();
+ const years=current.fy.length?current.fy:['—'];
+ for(const year of years){
+  const item=document.createElement('span');item.className='year-pill';item.textContent=String(year);
+  popup.append(item);
+ }
+ popup.dataset.cardId=current.id;
+ popup.hidden=false;
+ trigger.setAttribute('aria-expanded','true');
+}
+$('freq-label').addEventListener('click',e=>{e.stopPropagation();toggleYearsPopover();});
+document.addEventListener('pointerdown',e=>{
+ if(!$('exam-years-popover').hidden&&!$('exam-years-popover').contains(e.target)&&e.target!==$('freq-label'))closeYearsPopover();
+},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYearsPopover(true);});
 function render(){
  const scope=base(),mode=$('mode').value;
  const available=mode==='uniform'||mode==='weighted'?scope:scope.filter(c=>grade(c)===mode);
@@ -1036,7 +1104,7 @@ function render(){
   nextButton.innerHTML=returning?'返回下一题 <span class="ico">›</span>':'随机下一题 <span class="ico">›</span>';
  }
  $('rating-bar').classList.toggle('hidden',!face||!current);
- if(!current){$('current-rating').hidden=true;$('chapter-label').textContent='当前范围';$('kind-label').textContent='暂无可练习题目';$('recent-label').hidden=true;$('freq-label').hidden=true;$('front-text').textContent='当前筛选没有符合条件的题目';$('back-text').textContent='请选择其他练习范围或模式。';$('flashcard').classList.remove('flipped');$('flashcard').setAttribute('aria-pressed','false');return;}
+ if(!current){closeYearsPopover();$('current-rating').hidden=true;$('chapter-label').textContent='当前范围';$('kind-label').textContent='暂无可练习题目';$('recent-label').hidden=true;$('freq-label').hidden=true;$('front-text').textContent='当前筛选没有符合条件的题目';$('back-text').textContent='请选择其他练习范围或模式。';$('flashcard').classList.remove('flipped');$('flashcard').setAttribute('aria-pressed','false');return;}
  const currentGrade=grade(current),ratingChip=$('current-rating');
  ratingChip.hidden=false;ratingChip.className='chip current-rating '+currentGrade;
  setText('current-rating',({new:'当前：未评级',known:'✓ 已掌握',fuzzy:'◑ 模糊',wrong:'✕ 不会'})[currentGrade]);
@@ -1045,9 +1113,9 @@ function render(){
  $('recent-label').hidden=!current.r;
  $('freq-label').hidden=false;
   setText('freq-label','00–26考频 '+current.f+' 次');
-  $('freq-label').title=current.f
-   ? (current.k==='简答题'?'简答／分析题命中年份：':'名词解释／填空命中年份：')+current.fy.join('、')+(current.fp.length?'；其中部分考点匹配：'+current.fp.join('、'):'')
-   : '2000—2026年（2009年缺卷）未匹配到直接考查该'+(current.k==='简答题'?'简答知识点':'名词概念')+'的题目';
+  $('freq-label').title='';
+  $('freq-label').setAttribute('aria-label','考频'+current.f+'次，点击查看年份');
+  if($('exam-years-popover').dataset.cardId!==current.id)closeYearsPopover();
  setText('front-text',current.q);setText('back-text',current.a);
  $('flashcard').classList.toggle('flipped',face);$('flashcard').setAttribute('aria-pressed',String(face));
  for(const rating of ['wrong','fuzzy','known']){const btn=$(rating),selected=grade(current)===rating;btn.classList.toggle('rating-selected',selected);btn.setAttribute('aria-pressed',String(selected));}
@@ -1130,6 +1198,7 @@ function toggleOverviewDisclosure(el){
  }).catch(()=>{});
 }
 function setTab(which){
+ if(which!=='study')closeYearsPopover();
  const tabs=document.querySelector('.view-tabs');
  if(tabs)tabs.style.setProperty('--tab-offset',({study:'0px',overview:'calc(100% + 8px)',data:'calc(200% + 16px)'})[which]||'0px');
  const overview=which==='overview',data=which==='data';
@@ -1147,7 +1216,7 @@ function createOverviewDetail(card){
     const jump=document.createElement('button');jump.className='overview-action';jump.type='button';jump.textContent='练习这一题 →';jump.dataset.id=card.id;
     detail.append(answer);
     const freqYears=document.createElement('div');freqYears.className='overview-frequency-source';
-    freqYears.textContent=card.f?('考频命中年份：'+card.fy.join('、')+(card.fp.length?'（部分匹配：'+card.fp.join('、')+'）':'')):'本次可核对试卷中未发现直接匹配的题目（2009年缺卷）';
+    freqYears.textContent=card.f?('考频命中年份：'+card.fy.join('、')+(card.fp.length?'（部分匹配：'+card.fp.join('、')+'）':'')):'本次可核对试卷中未发现直接匹配的题目';
     detail.append(freqYears);
     const panel=document.createElement('div');panel.className='overview-rating';panel.dataset.ratingFor=card.id;
     const label=document.createElement('div');label.className='overview-rating-title';label.textContent='修改掌握程度';
@@ -1186,7 +1255,7 @@ function renderOverview(){
       const freq=document.createElement('span');
       freq.className='item-freq'+(card.f===0?' zero':'');
       freq.textContent='考频 '+card.f+'次';
-      freq.title=card.f?(card.k==='简答题'?'2000—2026年（2009年缺卷）简答题：':'2000—2026年（2009年缺卷）名词解释或填空：')+card.fy.join('、'):'2000—2026年（2009年缺卷）未匹配到直接考查该知识点的题目';
+      freq.title=card.f?card.fy.join('、'):'本次可核对试卷中未找到直接匹配';
       freq.setAttribute('aria-label',freq.title);
       name.append(freq);
     }
