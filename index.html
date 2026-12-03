@@ -906,7 +906,7 @@ select:focus-visible,.overview-search input:focus{
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.3 · 2026-12-03 更新">v1.8.3</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.4 · 2026-12-03 更新">v1.8.4</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -919,12 +919,12 @@ select:focus-visible,.overview-search input:focus{
    <div class="field"><label for="chapter">练习范围</label><select id="chapter"></select></div>
    <div class="field"><label for="kind">题目类型</label><select id="kind"><option value="all">全部题型</option><option value="名词解释">名词解释</option><option value="简答题">简答题</option></select></div>
    <div class="field field-mode"><label for="mode">练习模式</label><select id="mode">
-    <option value="uniform">1. 所选章节题目概率相同</option>
-    <option value="weighted">2. 不会题更高概率，掌握题更低概率</option>
+    <option value="weighted" selected>1. 不会题更高概率，掌握题更低概率</option>
+    <option value="uniform">2. 所选章节题目概率相同</option>
     <option value="wrong">3. 只抽不会</option>
     <option value="fuzzy">4. 只抽模糊</option>
     <option value="known">5. 只抽认识</option>
-   </select><div class="mode-hint" id="mode-hint" aria-live="polite">同概率模式：本轮未抽到的题等概率出现，全部抽完后重新洗牌。</div></div>
+   </select><div class="mode-hint" id="mode-hint" aria-live="polite">单题相对权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。每次独立加权抽取，允许重复；实际概率按题量归一化。</div></div>
  </div>
  <div class="summary">
   <div class="summary-top"><span id="scope-count">当前范围 · 109 题</span><strong id="percent">0% 已评级</strong></div>
@@ -988,7 +988,7 @@ select:focus-visible,.overview-search input:focus{
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.8.3</strong> · 2026.12.03<br>稳定背景光斑动画，增大流动幅度；题目和学习记录不变</p>
+<p class="release-info">传热学互动题库 <strong>v1.8.4</strong> · 2026.12.03<br>默认采用加权抽题模式；题目和学习记录不变</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -1002,7 +1002,7 @@ const cardsByChapter=new Map(CHAPTERS.map(ch=>[ch,CARDS.filter(c=>c.ch===ch)]));
 const elementCache=Object.create(null);
 const $=id=>elementCache[id]||(elementCache[id]=document.getElementById(id));
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.8.3'; // Aurora Motion visual release; all question content and rating storage preserved.
+const APP_VERSION='v1.8.4'; // Aurora Motion visual release; all question content and rating storage preserved.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
@@ -1278,7 +1278,7 @@ function renderOverview(){
 }
 function jumpToCard(id){
  const card=byId.get(id);if(!card)return;
- stopTimer();$('chapter').value=card.ch;$('kind').value='all';$('mode').value='uniform';
+ stopTimer();$('chapter').value=card.ch;$('kind').value='all';$('mode').value='weighted';
  current=card;face=false;draws=1;queue=[];history=[];forward=[];
  const others=allowed().filter(c=>c.id!==card.id);queue=shuffle(others);
  render();setTab('study');animateSwap('next');
