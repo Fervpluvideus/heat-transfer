@@ -933,10 +933,42 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 @media(max-height:420px){.release-dialog{max-height:calc(100% - 16px);max-height:calc(100dvh - 16px)}.release-dialog-head{padding-top:8px;padding-bottom:8px}.release-dialog-foot{padding-top:6px;padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.release-dialog[open]{animation:none!important}}
 
+
+/* v1.9: rotate each face independently instead of nesting a 3D card in a fading stage. */
+.flashcard,.flashcard.flipped{transform:none;transform-style:flat;perspective:1200px;transition:none}
+.flashcard:active{filter:none}
+.flashcard .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:center;transition:transform .54s cubic-bezier(.2,.72,.15,1),border-color .28s,box-shadow .3s}
+.flashcard .face.front{transform:rotateY(0deg)}
+.flashcard .face.back{transform:rotateY(-180deg)}
+.flashcard.flipped .face.front{transform:rotateY(180deg)}
+.flashcard.flipped .face.back{transform:rotateY(0deg)}
+.flashcard.flip-snap .face{transition:none!important}
+.flashcard:active .face{filter:none}
+@media(prefers-reduced-motion:reduce){.flashcard .face{transition:none!important}}
+/* Draw analytics: limited to the study-record page. */
+.draw-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+.draw-metric{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);min-width:0}
+.draw-metric strong{display:block;font-size:clamp(19px,5vw,25px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3}
+.draw-metric small{color:var(--muted);font-size:12px}
+.draw-coverage-track,.draw-chart-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.draw-coverage-track{margin:0 0 16px;height:10px}
+.draw-chart-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#79c9d2);border-radius:99px}
+.draw-chart-fill.zero{background:var(--muted)}
+.draw-subtitle{font-size:13px;font-weight:750;margin:18px 0 9px}
+.draw-chart{display:grid;gap:10px}
+.draw-chart-row{display:grid;grid-template-columns:minmax(68px,88px) minmax(0,1fr) minmax(50px,auto);align-items:center;gap:8px;font-size:12px}
+.draw-chart-row span:last-child{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);white-space:nowrap}
+.draw-low-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.draw-low-list li{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);font-size:12px}
+.draw-low-list li span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.draw-low-list li span:last-child{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.draw-note{margin-top:12px!important}
+@media(max-width:400px){.draw-chart-row{grid-template-columns:76px minmax(0,1fr) auto;gap:6px}.draw-metric{padding:10px}}
+
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.8.5 · 2026-12-03 更新">v1.8.5</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.9 · 2026-12-03 更新">v1.9</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">109 道题 · 7 个章节 · 近期新增 40 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">109</span></button>
@@ -954,7 +986,7 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
     <option value="wrong">3. 只抽不会</option>
     <option value="fuzzy">4. 只抽模糊</option>
     <option value="known">5. 只抽认识</option>
-   </select><div class="mode-hint" id="mode-hint" aria-live="polite">单题相对权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。每次独立加权抽取，允许重复；实际概率按题量归一化。</div></div>
+   </select><div class="mode-hint" id="mode-hint" aria-live="polite">单题基础权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。低抽取次数题目获得最多30%覆盖补偿，允许重复。</div></div>
  </div>
  <div class="summary">
   <div class="summary-top"><span id="scope-count">当前范围 · 109 题</span><strong id="percent">0% 已评级</strong></div>
@@ -995,7 +1027,7 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 <section id="view-data" role="tabpanel" aria-labelledby="tab-data" hidden>
  <div class="panel data-panel">
   <div class="panel-head"><span class="dot"></span>学习记录 · 备份与迁移</div>
-  <p class="data-lead">学习评级默认保存在当前浏览器中，不会上传至 GitHub。更换浏览器、设备或网站地址时，请通过 JSON 文件导出后再导入。</p>
+  <p class="data-lead">学习评级和抽卡统计默认保存在当前浏览器中，不会上传至 GitHub。更换浏览器、设备或网站地址时，请通过 JSON 文件导出后再导入。</p>
   <div class="data-summary" aria-label="全题库掌握情况">
    <div class="data-tile"><strong id="d-known">0</strong><small>掌握</small></div>
    <div class="data-tile"><strong id="d-fuzzy">0</strong><small>模糊</small></div>
@@ -1004,22 +1036,30 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
   </div>
   <div class="data-group">
    <h2>导出记录</h2>
-   <p>生成可跨设备保存的 JSON 备份，包含每道题的固定 ID 和评级，不含任何账号信息。</p>
+   <p>生成可跨设备保存的 JSON 备份，包含题目固定 ID、评级与累计抽取次数，不含任何账号信息。</p>
    <div class="data-buttons"><button type="button" class="btn primary data-action" id="export-progress">↓ 导出 JSON 备份</button></div>
   </div>
   <div class="data-group">
    <h2>导入或迁移</h2>
-   <p>支持本版备份、直接保存的题目 ID→评级映射，以及早期版本的对象格式。</p>
+   <p>支持新版及旧版备份。抽卡次数合并时逐题取较大值，避免重复导入累计；覆盖时以新版备份为准。旧备份不影响抽卡次数。</p>
    <input class="data-upload" id="import-file" type="file" accept=".json,application/json" aria-label="选择学习记录JSON文件">
-   <div class="data-choice"><label><input type="radio" name="import-mode" value="merge" checked> 与现有记录合并（同题以导入文件为准）</label><label><input type="radio" name="import-mode" value="replace"> 覆盖全部已有评级</label></div>
+   <div class="data-choice"><label><input type="radio" name="import-mode" value="merge" checked> 与现有记录合并（同题评级以导入为准）</label><label><input type="radio" name="import-mode" value="replace"> 覆盖已有记录</label></div>
    <div class="data-buttons"><button type="button" class="btn data-action" id="import-progress">↑ 导入选择的文件</button><button type="button" class="btn data-action" id="migrate-legacy">尝试读取同域旧版记录</button></div>
    <div class="data-status" id="data-status" role="status" aria-live="polite"></div>
   </div>
+  <div class="data-group" id="draw-analysis"><h2>抽卡分析</h2><p>统计自 v1.9 起实际随机抽到的题目。五种模式和各章节共用累计次数，抽卡覆盖不等于已掌握。</p>
+<div class="draw-metrics"><div class="draw-metric"><strong id="draw-total">0</strong><small>累计随机抽卡</small></div><div class="draw-metric"><strong id="draw-covered">0 / 109</strong><small>已抽到的题目</small></div><div class="draw-metric"><strong id="draw-coverage">0%</strong><small>题库覆盖率</small></div><div class="draw-metric"><strong id="draw-mean">0.0</strong><small>平均每题抽取次数</small></div></div>
+<div class="draw-coverage-track" id="draw-coverage-track" role="progressbar" aria-label="题库抽卡覆盖率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="draw-chart-fill" id="draw-coverage-fill" style="width:0%"></span></div>
+<h3 class="draw-subtitle">抽取次数分布</h3><div class="draw-chart" id="draw-distribution"></div>
+<h3 class="draw-subtitle">各章节覆盖率</h3><div class="draw-chart" id="draw-chapters"></div>
+<h3 class="draw-subtitle">低频题目（最多5道）</h3><ul class="draw-low-list" id="draw-low-list"></ul>
+<p class="draw-note">仅随机抽卡计数；翻面、评级、历史前后跳转及总览指定题目不重复计数。未抽题获得最多30%的权重补偿，不强制遍历。</p>
+<div class="data-buttons"><button type="button" class="btn data-action" id="reset-draw-counts">重置抽卡统计</button></div></div>
   <div class="data-group"><h2>版本更新记录</h2><p>查看传热卡自独立网站上线以来的版本历史。</p><div class="data-buttons"><button type="button" class="btn data-action" id="release-history-open">查看版本更新记录</button></div></div>
-  <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级仅存在你的设备中。</p>
+  <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级和抽卡统计仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.8.5</strong> · 2026.12.03<br>新增版本更新记录；题目和学习记录不变</p>
+<p class="release-info">传热学互动题库 <strong>v1.9</strong> · 2026.12.03<br>智能覆盖补偿 · 抽卡分析 · 翻面优化</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="release-dialog" id="release-dialog" aria-labelledby="release-title"><div class="release-dialog-head"><div><div class="release-kicker">✦ WHAT'S NEW</div><h2 id="release-title">版本更新记录</h2><p id="release-subtitle">从最新版本到首次上线</p></div><button class="release-close" id="release-close" type="button" aria-label="关闭版本记录">×</button></div><div class="release-scroll" id="release-scroll" tabindex="0" aria-label="版本历史列表"></div><div class="release-dialog-foot"><button class="btn primary" id="release-confirm" type="button" autofocus>知道了</button></div></dialog>
 <script>
@@ -1034,17 +1074,37 @@ const cardsByChapter=new Map(CHAPTERS.map(ch=>[ch,CARDS.filter(c=>c.ch===ch)]));
 const elementCache=Object.create(null);
 const $=id=>elementCache[id]||(elementCache[id]=document.getElementById(id));
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.8.5'; // Aurora Motion visual release; all question content and rating storage preserved.
+const APP_VERSION='v1.9'; // Adaptive sampling, draw analytics and independent face transitions.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
-let current=null,face=false,queue=[],history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null;
+const DRAW_STORAGE='heat-transfer-draw-counts-v1';
+const MAX_DRAW_COUNT=1000000000000;
+function normalizedDrawCounts(source){
+ if(!source||typeof source!=='object'||Array.isArray(source))throw new Error('抽卡统计格式错误');
+ const clean={};for(const [id,n] of Object.entries(source)){if(byId.has(id)&&Number.isSafeInteger(n)&&n>0&&n<=MAX_DRAW_COUNT)clean[id]=n;}return clean;
+}
+let drawCounts={};try{drawCounts=normalizedDrawCounts(JSON.parse(localStorage.getItem(DRAW_STORAGE)||'{}'));}catch(e){}
+const drawCount=c=>drawCounts[c.id]||0;
+function saveDrawCounts(){try{localStorage.setItem(DRAW_STORAGE,JSON.stringify(drawCounts));}catch(e){}}
+function countDraw(c){drawCounts[c.id]=Math.min(MAX_DRAW_COUNT,drawCount(c)+1);saveDrawCounts();}
+let current=null,face=false,history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null,pendingDraw=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(progress))}catch(e){}};
 function base(){const ch=$('chapter').value,kind=$('kind').value;return CARDS.filter(c=>(ch==='all'||(ch==='recent'?c.r:c.ch===ch))&&(kind==='all'||c.k===kind));}
 function allowed(){const m=$('mode').value;const pool=base();if(m==='uniform'||m==='weighted')return pool;return pool.filter(c=>grade(c)===m);}
-function shuffle(arr){const b=arr.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 const WEIGHTS={wrong:6,fuzzy:3,new:2,known:1};
-function weightedPick(options){let total=0;for(const c of options)total+=WEIGHTS[grade(c)];let target=Math.random()*total;for(const c of options){target-=WEIGHTS[grade(c)];if(target<0)return c;}return options[options.length-1];}
-const MODE_HINTS={uniform:'各题同概率：一轮内不重复，全部抽完后重新洗牌。',weighted:'单题相对权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。每次独立加权抽取，允许重复；实际概率按题量归一化。',wrong:'只抽被标记为“不会”的题目。',fuzzy:'只抽被标记为“模糊”的题目。',known:'只抽被标记为“认识／掌握”的题目。'};
+const COVERAGE_BOOST=.30;
+function coverageWeights(options,mode){
+ const mean=options.length?options.reduce((sum,c)=>sum+drawCount(c),0)/options.length:0;
+ return options.map(c=>(mode==='weighted'?WEIGHTS[grade(c)]:1)*(1+COVERAGE_BOOST*Math.max(0,(mean-drawCount(c))/(mean+1))));
+}
+function weightedPick(options,mode,random=Math.random){
+ if(!options.length)return null;
+ const weights=coverageWeights(options,mode);
+ let target=random()*weights.reduce((sum,w)=>sum+w,0);
+ for(let i=0;i<options.length;i++){target-=weights[i];if(target<0)return options[i];}
+ return options[options.length-1];
+}
+const MODE_HINTS={uniform:'各题基础权重相同，抽得较少的题目略优先；允许重复。',weighted:'单题基础权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。低抽取次数题目获得最多30%覆盖补偿，允许重复。',wrong:'只抽被标记为“不会”的题目，低抽取次数略优先，允许重复。',fuzzy:'只抽被标记为“模糊”的题目，低抽取次数略优先，允许重复。',known:'只抽被标记为“认识／掌握”的题目，低抽取次数略优先，允许重复。'};
 function stopTimer(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
 function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1150);}
 // Use compositor-only Web Animations; no forced reflow to restart a CSS keyframe.
@@ -1117,7 +1177,17 @@ document.addEventListener('pointerdown',e=>{
  if(!$('exam-years-popover').hidden&&!$('exam-years-popover').contains(e.target)&&e.target!==$('freq-label'))closeYearsPopover();
 },{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYearsPopover(true);});
-function render(){
+let flipSnapFrame=0;
+function syncCardFace(snap=false){
+ const el=$('flashcard');
+ if(flipSnapFrame){cancelAnimationFrame(flipSnapFrame);flipSnapFrame=0;}
+ if(snap)el.classList.add('flip-snap');else el.classList.remove('flip-snap');
+ el.classList.toggle('flipped',face);el.setAttribute('aria-pressed',String(face));
+ el.querySelector('.front').setAttribute('aria-hidden',String(face));
+ el.querySelector('.back').setAttribute('aria-hidden',String(!face));
+ if(snap)flipSnapFrame=requestAnimationFrame(()=>{flipSnapFrame=requestAnimationFrame(()=>{el.classList.remove('flip-snap');flipSnapFrame=0;});});
+}
+function render(snapFlip=false){
  const scope=base(),mode=$('mode').value;
  const available=mode==='uniform'||mode==='weighted'?scope:scope.filter(c=>grade(c)===mode);
  let k=0,f=0,w=0;
@@ -1137,7 +1207,7 @@ function render(){
   nextButton.innerHTML=returning?'返回下一题 <span class="ico">›</span>':'随机下一题 <span class="ico">›</span>';
  }
  $('rating-bar').classList.toggle('hidden',!face||!current);
- if(!current){closeYearsPopover();$('current-rating').hidden=true;$('chapter-label').textContent='当前范围';$('kind-label').textContent='暂无可练习题目';$('recent-label').hidden=true;$('freq-label').hidden=true;$('front-text').textContent='当前筛选没有符合条件的题目';$('back-text').textContent='请选择其他练习范围或模式。';$('flashcard').classList.remove('flipped');$('flashcard').setAttribute('aria-pressed','false');return;}
+ if(!current){closeYearsPopover();$('current-rating').hidden=true;$('chapter-label').textContent='当前范围';$('kind-label').textContent='暂无可练习题目';$('recent-label').hidden=true;$('freq-label').hidden=true;$('front-text').textContent='当前筛选没有符合条件的题目';$('back-text').textContent='请选择其他练习范围或模式。';face=false;syncCardFace(true);return;}
  const currentGrade=grade(current),ratingChip=$('current-rating');
  ratingChip.hidden=false;ratingChip.className='chip current-rating '+currentGrade;
  setText('current-rating',({new:'当前：未评级',known:'✓ 已掌握',fuzzy:'◑ 模糊',wrong:'✕ 不会'})[currentGrade]);
@@ -1150,24 +1220,21 @@ function render(){
   $('freq-label').setAttribute('aria-label','考频'+current.f+'次，点击查看年份');
   if($('exam-years-popover').dataset.cardId!==current.id)closeYearsPopover();
  setText('front-text',current.q);setText('back-text',current.a);
- $('flashcard').classList.toggle('flipped',face);$('flashcard').setAttribute('aria-pressed',String(face));
+ syncCardFace(snapFlip);
  for(const rating of ['wrong','fuzzy','known']){const btn=$(rating),selected=grade(current)===rating;btn.classList.toggle('rating-selected',selected);btn.setAttribute('aria-pressed',String(selected));}
 }
-function restart(){stopTimer();queue=[];history=[];forward=[];draws=0;current=null;face=false;drawRandom(true);}
-function drawRandom(reset=false){stopTimer();const options=allowed();if(!options.length){if(current&&!reset)history.push({id:current.id,face});current=null;face=false;render();return;}
- let selected;
- if($('mode').value==='weighted'){
-   // With-replacement, per-item proportional probability. Different grades retain exact weights.
-   selected=weightedPick(options);
- }else{
-   const ids=new Set(options.map(c=>c.id));queue=queue.filter(c=>ids.has(c.id));
-   if(!queue.length){queue=shuffle(options);if(queue.length>1&&current&&queue[0].id===current.id){const j=queue.findIndex(c=>c.id!==current.id);[queue[0],queue[j]]=[queue[j],queue[0]];}}
-   selected=queue.shift();
- }
+function restart(){stopTimer();history=[];forward=[];draws=0;current=null;face=false;pendingDraw=null;drawRandom(true);}
+function drawRandom(reset=false){
+ stopTimer();pendingDraw=null;const options=allowed();
+ if(!options.length){if(current&&!reset)history.push({id:current.id,face});current=null;face=false;render(true);return;}
+ const selected=weightedPick(options,$('mode').value);
  if(current&&!reset)history.push({id:current.id,face});
- forward=[];current=selected;face=false;draws++;render();animateSwap('next');}
-function next(){stopTimer();if(forward.length){if(current)history.push({id:current.id,face});const snap=forward.pop();current=byId.get(snap.id)||null;face=snap.face;render();animateSwap('next');return;}drawRandom(false);}
-function previous(){stopTimer();if(!history.length)return;if(current)forward.push({id:current.id,face});const snap=history.pop();current=byId.get(snap.id)||null;face=snap.face;render();animateSwap('prev');}
+ forward=[];current=selected;face=false;draws++;
+ if($('view-study').hidden)pendingDraw=selected.id;else countDraw(selected);
+ render(true);animateSwap('next');
+}
+function next(){stopTimer();if(forward.length){pendingDraw=null;if(current)history.push({id:current.id,face});const snap=forward.pop();current=byId.get(snap.id)||null;face=snap.face;render(true);animateSwap('next');return;}drawRandom(false);}
+function previous(){stopTimer();if(!history.length)return;pendingDraw=null;if(current)forward.push({id:current.id,face});const snap=history.pop();current=byId.get(snap.id)||null;face=snap.face;render(true);animateSwap('prev');}
 function flip(){stopTimer();if(!current)return;face=!face;render();}
 // Overview: preserve which items are opened when switching tabs or using search.
 const overviewOpenCards=new Set();
@@ -1231,7 +1298,7 @@ function toggleOverviewDisclosure(el){
  }).catch(()=>{});
 }
 function setTab(which){
- if(which!=='study')closeYearsPopover();
+ if(which!=='study'){closeYearsPopover();stopTimer();}
  const tabs=document.querySelector('.view-tabs');
  if(tabs)tabs.style.setProperty('--tab-offset',({study:'0px',overview:'calc(100% + 8px)',data:'calc(200% + 16px)'})[which]||'0px');
  const overview=which==='overview',data=which==='data';
@@ -1242,6 +1309,7 @@ function setTab(which){
  }
  if(overview){if(overviewSearchTimer){clearTimeout(overviewSearchTimer);overviewSearchTimer=0;}renderOverview();}
  if(data)renderData();
+ if(which==='study'&&pendingDraw){if(current&&current.id===pendingDraw)countDraw(current);pendingDraw=null;}
 }
 function createOverviewDetail(card){
     const detail=document.createElement('div');detail.className='overview-detail';
@@ -1311,9 +1379,8 @@ function renderOverview(){
 function jumpToCard(id){
  const card=byId.get(id);if(!card)return;
  stopTimer();$('chapter').value=card.ch;$('kind').value='all';$('mode').value='weighted';
- current=card;face=false;draws=1;queue=[];history=[];forward=[];
- const others=allowed().filter(c=>c.id!==card.id);queue=shuffle(others);
- render();setTab('study');animateSwap('next');
+ current=card;face=false;draws=1;history=[];forward=[];pendingDraw=null;
+ render(true);setTab('study');animateSwap('next');
  window.scrollTo({top:0,behavior:'smooth'});
 }
 $('tab-study').addEventListener('click',()=>setTab('study'));
@@ -1346,7 +1413,40 @@ function updateOverviewGrade(id,value){
 function renderData(){
  const counts={new:0,wrong:0,fuzzy:0,known:0};for(const c of CARDS)counts[grade(c)]++;
  for(const [k,v] of Object.entries(counts))$('d-'+k).textContent=v;
+ renderDrawAnalysis();
 }
+function drawStats(){
+ const counts=CARDS.map(drawCount),total=counts.reduce((a,b)=>a+b,0),covered=counts.filter(n=>n>0).length;
+ return {total,covered,mean:total/CARDS.length,coverage:100*covered/CARDS.length,
+ distribution:[['0 次',counts.filter(n=>n===0).length],['1 次',counts.filter(n=>n===1).length],['2–3 次',counts.filter(n=>n>=2&&n<=3).length],['4–7 次',counts.filter(n=>n>=4&&n<=7).length],['8 次以上',counts.filter(n=>n>=8).length]],
+ chapters:CHAPTERS.map(ch=>{const cards=cardsByChapter.get(ch);return [ch,cards.filter(c=>drawCount(c)>0).length,cards.length];})};
+}
+function drawChartRow(label,fraction,value,zero=false){
+ const row=document.createElement('div');row.className='draw-chart-row';
+ const name=document.createElement('span');name.textContent=label;
+ const track=document.createElement('div');track.className='draw-chart-track';track.setAttribute('aria-hidden','true');
+ const bar=document.createElement('span');bar.className='draw-chart-fill'+(zero?' zero':'');bar.style.width=(100*Math.max(0,Math.min(1,fraction)))+'%';track.append(bar);
+ const detail=document.createElement('span');detail.textContent=value;row.append(name,track,detail);return row;
+}
+function renderDrawAnalysis(){
+ const a=drawStats();
+ $('draw-total').textContent=a.total.toLocaleString('zh-CN');
+ $('draw-covered').textContent=a.covered+' / '+CARDS.length;
+ $('draw-coverage').textContent=a.coverage.toFixed(1)+'%';
+ $('draw-mean').textContent=a.mean.toFixed(1);
+ $('draw-coverage-track').setAttribute('aria-valuenow',a.coverage.toFixed(1));
+ $('draw-coverage-fill').style.width=a.coverage+'%';
+ $('draw-distribution').replaceChildren(...a.distribution.map(([label,n],i)=>drawChartRow(label,n/CARDS.length,n+' 题',i===0)));
+ $('draw-chapters').replaceChildren(...a.chapters.map(([ch,n,total])=>drawChartRow(ch,total?n/total:0,n+'/'+total+' · '+(total?Math.round(n/total*100):0)+'%')));
+ const list=$('draw-low-list');
+ if(!a.total){const item=document.createElement('li');item.textContent='尚无抽卡统计，开始随机练习后显示。';list.replaceChildren(item);return;}
+ const ranked=CARDS.slice().sort((a,b)=>drawCount(a)-drawCount(b)||a.id.localeCompare(b.id)).slice(0,5);
+ list.replaceChildren(...ranked.map(c=>{const item=document.createElement('li'),q=document.createElement('span'),n=document.createElement('span');q.textContent=c.ch+' · '+c.q;n.textContent=drawCount(c)+' 次';item.append(q,n);return item;}));
+}
+$('reset-draw-counts').addEventListener('click',()=>{
+ if(!window.confirm('确定清空所有累计抽卡次数？掌握、模糊、不会评级不会改变。'))return;
+ drawCounts={};pendingDraw=null;saveDrawCounts();renderData();showToast('抽卡统计已清空');
+});
 function normalizedRatings(source){
  const core=source&&typeof source==='object'?(source.ratings||source.progress||source.grades||source.records||source):null;
  if(!core||typeof core!=='object')throw new Error('文件不包含可识别的评级数据');
@@ -1364,20 +1464,25 @@ function normalizedRatings(source){
 }
 function applyImported(obj,isLegacy=false){
  const {ratings,ignored}=normalizedRatings(obj);const ids=Object.keys(ratings);
- if(!ids.length)throw new Error('没有识别到有效的题目评级，请确认文件和题目ID');
+ const isBackup=obj?.format==='heat-transfer-review'&&obj.ratings&&typeof obj.ratings==='object'&&!Array.isArray(obj.ratings);
+ const hasCounts=isBackup&&Object.prototype.hasOwnProperty.call(obj,'drawCounts');
+ const importedCounts=hasCounts?normalizedDrawCounts(obj.drawCounts):null;
+ if(!ids.length&&!(isBackup&&(Object.keys(obj.ratings).length===0||hasCounts)))throw new Error('没有识别到有效的题目评级，请确认文件和题目ID');
  const replace=document.querySelector('input[name="import-mode"]:checked')?.value==='replace';
- if(replace&&!window.confirm('确定覆盖当前所有学习评级吗？该操作不可撤销，请先导出备份。'))return;
+ if(replace&&!window.confirm('确定覆盖当前学习评级'+(hasCounts?'和抽卡统计':'')+'吗？该操作不可撤销，请先导出备份。'))return;
  const merged=replace?{}:{...progress};for(const [id,value] of Object.entries(ratings)){if(value==='new')delete merged[id];else merged[id]=value;}
- progress=merged;save();restart();refreshOverview();renderData();
- $('data-status').textContent=(isLegacy?'已迁移':'已导入')+' '+ids.length+' 道记录，忽略 '+ignored+' 条未识别数据。'+(replace?'现有评级已覆盖。':'其余旧评级已保留。');
+ progress=merged;save();
+ if(hasCounts){const nextCounts=replace?{}:{...drawCounts};for(const [id,n] of Object.entries(importedCounts))nextCounts[id]=Math.max(nextCounts[id]||0,n);drawCounts=nextCounts;saveDrawCounts();}
+ restart();refreshOverview();renderData();
+ $('data-status').textContent=(isLegacy?'已迁移':'已导入')+' '+ids.length+' 道评级，忽略 '+ignored+' 条未识别数据。'+(replace?'现有评级已覆盖。':'其余旧评级已保留。')+(hasCounts?'抽卡统计已'+(replace?'覆盖。':'逐题取较大值合并。'):'原抽卡统计未改变。');
  showToast('学习记录已更新');
 }
 function exportProgress(){
  const ratings={};for(const c of CARDS)if(grade(c)!=='new')ratings[c.id]=grade(c);
- const obj={format:'heat-transfer-review',version:1,exportedAt:new Date().toISOString(),questionCount:CARDS.length,ratings};
+ const obj={format:'heat-transfer-review',version:2,exportedAt:new Date().toISOString(),questionCount:CARDS.length,ratings,drawCounts:{...drawCounts}};
  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'});
  const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='传热学_学习记录_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
- $('data-status').textContent='已生成 '+Object.keys(ratings).length+' 道题的学习记录备份。';
+ $('data-status').textContent='已生成 '+Object.keys(ratings).length+' 道评级及累计 '+drawStats().total+' 次抽卡的备份。';
 }
 $('export-progress').addEventListener('click',exportProgress);
 $('import-progress').addEventListener('click',async()=>{
@@ -1468,6 +1573,7 @@ restart();
 // Release procedure: bump APP_VERSION and prepend a dated entry on every published update.
 // Keep this history and CHANGELOG.md synchronized. The notification key is independent of ratings.
 const RELEASE_HISTORY=[
+ ["v1.9","2026-12-03","智能抽卡与学习分析","五种模式均使用有放回随机抽样，在基础权重上为低抽取次数题目增加最多30%的覆盖补偿；本地累计抽取次数，学习记录新增覆盖率、次数分布及章节分析，备份兼容旧版；优化正反面翻转及切题显示。"],
  [
   "v1.8.5",
   "2026-12-03",
