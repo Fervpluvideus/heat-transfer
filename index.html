@@ -1137,7 +1137,7 @@ const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(progress))}catch
 function base(){const ch=$('chapter').value,kind=$('kind').value;return CARDS.filter(c=>(ch==='all'||(ch==='recent'?c.r:c.ch===ch))&&(kind==='all'||c.k===kind));}
 function allowed(){const m=$('mode').value;const pool=base();if(m==='uniform'||m==='weighted')return pool;return pool.filter(c=>grade(c)===m);}
 const WEIGHTS={wrong:6,fuzzy:3,new:2,known:1};
-const COVERAGE_BOOST=.30;
+const COVERAGE_BOOST=.45;
 function coverageWeights(options,mode){
  const mean=options.length?options.reduce((sum,c)=>sum+drawCount(c),0)/options.length:0;
  return options.map(c=>(mode==='weighted'?WEIGHTS[grade(c)]:1)*(1+COVERAGE_BOOST*Math.max(0,(mean-drawCount(c))/(mean+1))));
