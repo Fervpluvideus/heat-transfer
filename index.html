@@ -977,7 +977,7 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
-<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.9.3 · 2026-12-06 更新">v1.9.3</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">116 道题 · 7 个章节 · 近期新增 7 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
+<header class="header"><div><div class="overline">Heat Transfer · Review <span class="version-pill" id="app-version" title="版本 v1.9.4 · 2026-12-08 更新">v1.9.4</span></div><h1>传热学 · 抽认卡</h1><p class="subtitle">116 道题 · 7 个章节 · 近期新增 7 道</p></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22C9 6 13 26 18 10S26 20 28 7"/><path d="M5 27h22"/></svg></div></header>
 <nav class="view-tabs" aria-label="页面切换" role="tablist">
  <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="view-study" id="tab-study">✦ 抽认卡练习</button>
  <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="view-overview" id="tab-overview">▦ 题库总览 <span class="view-tab-count">116</span></button>
@@ -995,7 +995,7 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
     <option value="wrong">3. 只抽不会</option>
     <option value="fuzzy">4. 只抽模糊</option>
     <option value="known">5. 只抽认识</option>
-   </select><div class="mode-hint" id="mode-hint" aria-live="polite">单题基础权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。低抽取次数题目获得最多30%覆盖补偿，允许重复。</div></div>
+   </select><div class="mode-hint" id="mode-hint" aria-live="polite">单题基础权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。低抽取次数题目获得最多45%覆盖补偿，近期抽过的题目自动冷却。</div></div>
  </div>
  <div class="summary">
   <div class="summary-top"><span id="scope-count">当前范围 · 116 题</span><strong id="percent">0% 已评级</strong></div>
@@ -1062,13 +1062,13 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 <h3 class="draw-subtitle">抽取次数分布</h3><div class="draw-chart" id="draw-distribution"></div>
 <h3 class="draw-subtitle">各章节覆盖率</h3><div class="draw-chart" id="draw-chapters"></div>
 <h3 class="draw-subtitle">低频题目（最多5道）</h3><ul class="draw-low-list" id="draw-low-list"></ul>
-<p class="draw-note">仅随机抽卡计数；翻面、评级、历史前后跳转及总览指定题目不重复计数。未抽题获得最多30%的权重补偿，不强制遍历。</p>
+<p class="draw-note">仅随机抽卡计数；翻面、评级、历史前后跳转及总览指定题目不重复计数。低抽取次数题目获得最多45%的权重补偿；近期抽题最多冷却5次，再逐步恢复，不强制遍历。</p>
 <div class="data-buttons"><button type="button" class="btn data-action" id="reset-draw-counts">重置抽卡统计</button></div></div>
   <div class="data-group"><h2>版本更新记录</h2><p>查看传热卡自初代离线抽认卡以来的版本历史。</p><div class="data-buttons"><button type="button" class="btn data-action" id="release-history-open">查看版本更新记录</button></div></div>
   <p class="data-warning">注意：浏览器本地存储会按照网站域名隔离。此前直接打开的 HTML 文件，其学习记录不会因为本次上传 GitHub 而自动迁移；请先在旧版导出，再在本网站导入。题库及答案公开，但个人评级和抽卡统计仅存在你的设备中。</p>
  </div>
 </section>
-<p class="release-info">传热学互动题库 <strong>v1.9.3</strong> · 2026.12.06<br>新增3题 · 完善2题 · 复核考频</p>
+<p class="release-info">传热学互动题库 <strong>v1.9.4</strong> · 2026.12.08<br>抽题冷却 · 避免近期重复</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="release-dialog" id="release-dialog" aria-labelledby="release-title"><div class="release-dialog-head"><div><div class="release-kicker">✦ WHAT'S NEW</div><h2 id="release-title">版本更新记录</h2><p id="release-subtitle">从最新版本到首次上线</p></div><button class="release-close" id="release-close" type="button" aria-label="关闭版本记录">×</button></div><div class="release-scroll" id="release-scroll" tabindex="0" aria-label="版本历史列表"></div><div class="release-dialog-foot"><button class="btn primary" id="release-confirm" type="button" autofocus>知道了</button></div></dialog>
 <script>
@@ -1119,7 +1119,7 @@ const cardsByChapter=new Map(CHAPTERS.map(ch=>[ch,CARDS.filter(c=>c.ch===ch)]));
 const elementCache=Object.create(null);
 const $=id=>elementCache[id]||(elementCache[id]=document.getElementById(id));
 const STORAGE='heat-transfer-flashcards-v3';
-const APP_VERSION='v1.9.3'; // Adaptive sampling, draw analytics and independent face transitions.
+const APP_VERSION='v1.9.4'; // Recent-draw cooldown with adaptive sampling.
 let progress={};try{const obj=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(obj&&typeof obj==='object'&&!Array.isArray(obj))progress=obj;}catch(e){}
 const DRAW_STORAGE='heat-transfer-draw-counts-v1';
 const MAX_DRAW_COUNT=1000000000000;
@@ -1130,7 +1130,19 @@ function normalizedDrawCounts(source){
 let drawCounts={};try{drawCounts=normalizedDrawCounts(JSON.parse(localStorage.getItem(DRAW_STORAGE)||'{}'));}catch(e){}
 const drawCount=c=>drawCounts[c.id]||0;
 function saveDrawCounts(){try{localStorage.setItem(DRAW_STORAGE,JSON.stringify(drawCounts));}catch(e){}}
-function countDraw(c){drawCounts[c.id]=Math.min(MAX_DRAW_COUNT,drawCount(c)+1);saveDrawCounts();}
+// Newest first; only actual displayed random draws advance the shared cooldown.
+const RECENT_DRAW_STORAGE='heat-transfer-recent-draws-v1';
+const RECENT_DRAW_LIMIT=7;
+let recentDraws=[];
+try{
+ const saved=JSON.parse(localStorage.getItem(RECENT_DRAW_STORAGE)||'[]');
+ if(Array.isArray(saved))recentDraws=saved.slice(0,RECENT_DRAW_LIMIT).filter(id=>typeof id==='string'&&byId.has(id));
+}catch(e){}
+function countDraw(c){
+ drawCounts[c.id]=Math.min(MAX_DRAW_COUNT,drawCount(c)+1);saveDrawCounts();
+ recentDraws.unshift(c.id);recentDraws=recentDraws.slice(0,RECENT_DRAW_LIMIT);
+ try{localStorage.setItem(RECENT_DRAW_STORAGE,JSON.stringify(recentDraws));}catch(e){}
+}
 let current=null,face=false,history=[],forward=[],draws=0,advanceTimer=null,toastTimer=null,pendingDraw=null;
 const grade=c=>['wrong','fuzzy','known'].includes(progress[c.id])?progress[c.id]:'new';
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(progress))}catch(e){}};
@@ -1142,14 +1154,27 @@ function coverageWeights(options,mode){
  const mean=options.length?options.reduce((sum,c)=>sum+drawCount(c),0)/options.length:0;
  return options.map(c=>(mode==='weighted'?WEIGHTS[grade(c)]:1)*(1+COVERAGE_BOOST*Math.max(0,(mean-drawCount(c))/(mean+1))));
 }
+function cooldownFactor(id,n,recent){
+ const age=recent.indexOf(id)+1;
+ if(age===0||n<=1)return 1;
+ const limit=n===2?1:Math.min(5,n-2);
+ if(age<=limit)return 0;
+ if(age===limit+1)return .5;
+ if(age===limit+2)return .75;
+ return 1;
+}
 function weightedPick(options,mode,random=Math.random){
  if(!options.length)return null;
- const weights=coverageWeights(options,mode);
- let target=random()*weights.reduce((sum,w)=>sum+w,0);
- for(let i=0;i<options.length;i++){target-=weights[i];if(target<0)return options[i];}
- return options[options.length-1];
+ const weights=coverageWeights(options,mode).map((w,i)=>w*cooldownFactor(options[i].id,options.length,recentDraws));
+ const total=weights.reduce((sum,w)=>sum+w,0);
+ let target=random()*total,last=null;
+ for(let i=0;i<options.length;i++){
+  if(weights[i]<=0)continue;
+  last=options[i];target-=weights[i];if(target<0)return last;
+ }
+ return last;
 }
-const MODE_HINTS={uniform:'各题基础权重相同，抽得较少的题目略优先；允许重复。',weighted:'单题基础权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。低抽取次数题目获得最多30%覆盖补偿，允许重复。',wrong:'只抽被标记为“不会”的题目，低抽取次数略优先，允许重复。',fuzzy:'只抽被标记为“模糊”的题目，低抽取次数略优先，允许重复。',known:'只抽被标记为“认识／掌握”的题目，低抽取次数略优先，允许重复。'};
+const MODE_HINTS={uniform:'各题基础权重相同，抽得较少的题目略优先；近期抽过的题目自动冷却。',weighted:'单题基础权重：不会 ×6 · 模糊 ×3 · 未评级 ×2 · 认识 ×1。低抽取次数题目获得最多45%覆盖补偿，近期抽过的题目自动冷却。',wrong:'只抽被标记为“不会”的题目，低抽取次数略优先，近期抽题自动冷却。',fuzzy:'只抽被标记为“模糊”的题目，低抽取次数略优先，近期抽题自动冷却。',known:'只抽被标记为“认识／掌握”的题目，低抽取次数略优先，近期抽题自动冷却。'};
 function stopTimer(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
 function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1150);}
 // Use compositor-only Web Animations; no forced reflow to restart a CSS keyframe.
@@ -1618,6 +1643,7 @@ restart();
 // Release procedure: bump APP_VERSION and prepend a dated entry on every published update.
 // Keep this history and CHANGELOG.md synchronized. The notification key is independent of ratings.
 const RELEASE_HISTORY=[
+ ["v1.9.4","2026-12-08","抽题冷却与防重复","五种模式共用近期抽题记录：题量充足时后续5次不重复，第6、7次恢复至原权重的50%、75%，第8次完全恢复；小题库自动缩短冷却，刷新及切换模式保留记录。原基础权重、45%覆盖补偿、题库及学习记录不变。"],
  ["v1.9.3","2026-12-06","新增沸腾与辐射考点、复核考频","新增TH114–TH116共3题；完善TH104、TH075；复核本次及前两版9道题的历年考频，近期新增仅标记本次3题。共116题，保留学习记录。"],
  ["v1.9.2","2026-12-06","新增动量守恒方程考点","新增2024年填空第5题（TH113），共113题；近期新增仅标记本次1题；其余题目、公式与学习记录保持不变。"],
  ["v1.9.1","2026-12-06","新增三题与公式排版","新增辐射边界条件、第四类边界条件和边界层方程适用性，共112题；近期新增仅标记本次3题；抽认卡和题库总览统一数学公式排版，保留旧题原文及学习记录。"],
