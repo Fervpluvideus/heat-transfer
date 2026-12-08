@@ -1061,7 +1061,7 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 <div class="draw-coverage-track" id="draw-coverage-track" role="progressbar" aria-label="题库抽卡覆盖率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="draw-chart-fill" id="draw-coverage-fill" style="width:0%"></span></div>
 <h3 class="draw-subtitle">抽取次数分布</h3><div class="draw-chart" id="draw-distribution"></div>
 <h3 class="draw-subtitle">各章节覆盖率</h3><div class="draw-chart" id="draw-chapters"></div>
-<h3 class="draw-subtitle">低频题目（最多5道）</h3><ul class="draw-low-list" id="draw-low-list"></ul>
+<h3 class="draw-subtitle">高频不会题目（最多5道）</h3><ul class="draw-low-list" id="draw-low-list"></ul>
 <p class="draw-note">仅随机抽卡计数；翻面、评级、历史前后跳转及总览指定题目不重复计数。低抽取次数题目获得最多45%的权重补偿；近期抽题最多冷却5次，再逐步恢复，不强制遍历。</p>
 <div class="data-buttons"><button type="button" class="btn data-action" id="reset-draw-counts">重置抽卡统计</button></div></div>
   <div class="data-group"><h2>版本更新记录</h2><p>查看传热卡自初代离线抽认卡以来的版本历史。</p><div class="data-buttons"><button type="button" class="btn data-action" id="release-history-open">查看版本更新记录</button></div></div>
@@ -1509,9 +1509,9 @@ function renderDrawAnalysis(){
  $('draw-distribution').replaceChildren(...a.distribution.map(([label,n],i)=>drawChartRow(label,n/CARDS.length,n+' 题',i===0)));
  $('draw-chapters').replaceChildren(...a.chapters.map(([ch,n,total])=>drawChartRow(ch,total?n/total:0,n+'/'+total+' · '+(total?Math.round(n/total*100):0)+'%')));
  const list=$('draw-low-list');
- if(!a.total){const item=document.createElement('li');item.textContent='尚无抽卡统计，开始随机练习后显示。';list.replaceChildren(item);return;}
- const ranked=CARDS.slice().sort((a,b)=>drawCount(a)-drawCount(b)||a.id.localeCompare(b.id)).slice(0,5);
- list.replaceChildren(...ranked.map(c=>{const item=document.createElement('li'),q=document.createElement('span'),n=document.createElement('span');q.textContent=c.ch+' · '+c.q;n.textContent=drawCount(c)+' 次';item.append(q,n);return item;}));
+ const ranked=CARDS.filter(c=>grade(c)==='wrong'&&c.f>0).sort((a,b)=>b.f-a.f||drawCount(a)-drawCount(b)||a.id.localeCompare(b.id)).slice(0,5);
+ if(!ranked.length){const item=document.createElement('li');item.textContent='暂无有考频记录且标记为“不会”的题目。';list.replaceChildren(item);return;}
+ list.replaceChildren(...ranked.map(c=>{const item=document.createElement('li'),q=document.createElement('span'),n=document.createElement('span');q.textContent=c.ch+' · '+c.q;n.textContent='考频 '+c.f+' 次';item.append(q,n);return item;}));
 }
 $('reset-draw-counts').addEventListener('click',()=>{
  if(!window.confirm('确定清空所有累计抽卡次数？掌握、模糊、不会评级不会改变。'))return;
