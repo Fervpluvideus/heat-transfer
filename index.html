@@ -974,6 +974,29 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 .question .ht-math{font-size:.92em}
 .item-name .ht-math{font-size:1em}
 
+/* Exam greeting */
+#exam-cheer{
+ position:fixed;inset:0;margin:auto;width:min(360px,92vw);max-height:90vh;
+ border:1px solid #ffffff36;border-radius:26px;padding:0;text-align:center;
+ background:linear-gradient(155deg,#162450,#33458e 68%,#494d94);
+ color:#fff;box-shadow:0 24px 80px #0a123e50;overflow:auto
+}
+#exam-cheer::backdrop{background:#10193670;backdrop-filter:blur(5px)}
+#exam-cheer svg{display:block;width:100%;height:auto}
+#exam-cheer h2{font-size:30px;letter-spacing:.12em;margin:20px 0 8px;color:white}
+#exam-cheer p{font-size:15px;line-height:1.85;margin:0 10px;color:#e9edff}
+#exam-cheer button{
+ margin:22px 0 26px;padding:12px 32px;border:0;border-radius:24px;
+ background:#ffdf9e;color:#272956;font-size:16px;font-weight:700;cursor:pointer
+}
+#exam-cheer button:focus-visible{outline:2px solid white;outline-offset:4px}
+html:has(#exam-cheer[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #exam-cheer[open]{animation:cheer-in .32s ease-out}
+ #exam-cheer[open] .meteor{animation:cheer-shoot 1.5s ease-out both}
+ @keyframes cheer-in{from{opacity:0;transform:translateY(14px)}}
+ @keyframes cheer-shoot{from{transform:translate(120px,-55px);opacity:0}35%{opacity:1}to{transform:translate(-135px,62px);opacity:0}}
+}
 </style>
 </head>
 <body><div class="aurora-scene" aria-hidden="true"><i class="aurora-blob aura-sky"></i><i class="aurora-blob aura-violet"></i><i class="aurora-blob aura-mint"></i></div><main class="page">
@@ -1070,6 +1093,30 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 </section>
 <p class="release-info">传热学互动题库 <strong>v1.9.7</strong> · 2026.12.12<br>新增贝尔定律，补充平均射线行程公式</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
+<dialog id="exam-cheer" aria-labelledby="cheer-title" aria-describedby="cheer-note">
+ <svg viewBox="0 0 360 140" aria-hidden="true">
+  <defs>
+   <linearGradient id="dawn" x2="0" y2="1">
+    <stop stop-color="#162450"/><stop offset=".52" stop-color="#696ac0"/>
+    <stop offset=".84" stop-color="#ffac95"/><stop offset="1" stop-color="#ffe9af"/>
+   </linearGradient>
+  </defs>
+  <path fill="url(#dawn)" d="M0 0H360V140H0Z"/>
+  <g fill="#fff6d9">
+   <circle cx="42" cy="50" r="1.3"/><circle cx="122" cy="24" r="1"/>
+   <circle cx="278" cy="50" r="1.5"/><circle cx="225" cy="32" r="1"/>
+   <path d="M83 29l1.5 6L90 37l-5.5 1.5L83 45l-1.5-6.5L76 37l5.5-2zM315 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+   <path class="meteor" d="M162 62l80-35-78 38z"/>
+  </g>
+  <circle cx="180" cy="119" r="48" fill="#fff1bb" opacity=".18"/>
+  <circle cx="180" cy="119" r="34" fill="#fff2c6"/>
+  <path fill="#6966a4" d="M0 105L46 88 81 108 109 103 184 134 260 104 280 107 321 85 360 98V140H0Z"/>
+  <path fill="#343f84" d="M0 101Q60 130 107 120T206 129Q263 112 298 116L360 103V140H0Z"/>
+ </svg>
+ <h2 id="cheer-title">考研加油！</h2>
+ <p id="cheer-note">那些反复翻过的卡片，<br>愿它们在你落笔时，一一浮现。</p>
+ <button type="button">带着底气，出发！</button>
+</dialog>
 <dialog class="release-dialog" id="release-dialog" aria-labelledby="release-title"><div class="release-dialog-head"><div><div class="release-kicker">✦ WHAT'S NEW</div><h2 id="release-title">版本更新记录</h2><p id="release-subtitle">从最新版本到首次上线</p></div><button class="release-close" id="release-close" type="button" aria-label="关闭版本记录">×</button></div><div class="release-scroll" id="release-scroll" tabindex="0" aria-label="版本历史列表"></div><div class="release-dialog-foot"><button class="btn primary" id="release-confirm" type="button" autofocus>知道了</button></div></dialog>
 <script>
 (()=>{'use strict';
@@ -1566,7 +1613,7 @@ $('migrate-legacy').addEventListener('click',()=>{
  catch(e){$('data-status').textContent='旧版迁移失败：'+e.message;}
 });
 document.addEventListener('keydown',e=>{
- if($('release-dialog').open||e.altKey||e.metaKey||e.ctrlKey||!$('view-study')||$('view-study').hidden||e.target.closest('input,select,textarea,[contenteditable]'))return;
+ if($('exam-cheer').open||$('release-dialog').open||e.altKey||e.metaKey||e.ctrlKey||!$('view-study')||$('view-study').hidden||e.target.closest('input,select,textarea,[contenteditable]'))return;
  if(e.key==='ArrowLeft'){e.preventDefault();previous();}
  else if(e.key==='ArrowRight'){e.preventDefault();next();}
  else if(e.key===' '&&e.target===document.body){e.preventDefault();flip();}
@@ -1924,7 +1971,21 @@ $('release-close').addEventListener('click',()=>releaseDialog.close());
 $('release-confirm').addEventListener('click',()=>releaseDialog.close());
 releaseDialog.addEventListener('close',()=>document.documentElement.classList.remove('ht-release-open'));
 releaseDialog.addEventListener('click',e=>{if(e.target!==releaseDialog)return;const b=releaseDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)releaseDialog.close();});
-if(!releaseAlreadySeen())showReleaseHistory(true);
+const cheer=$('exam-cheer');
+function showPendingRelease(){
+ if(!releaseAlreadySeen())showReleaseHistory(true);
+}
+if(typeof cheer.showModal==='function'){
+ cheer.querySelector('button').addEventListener('click',()=>cheer.close());
+ cheer.addEventListener('close',showPendingRelease,{once:true});
+ cheer.showModal();
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted&&!cheer.open&&!document.querySelector('dialog[open]'))cheer.showModal();
+ });
+}else{
+ cheer.hidden=true;
+ showPendingRelease();
+}
 
 })();
 </script>
