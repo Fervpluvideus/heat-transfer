@@ -976,26 +976,65 @@ html.ht-release-open{overflow:hidden;overscroll-behavior:none}
 
 /* Exam greeting */
 #exam-cheer{
- position:fixed;inset:0;margin:auto;width:min(360px,92vw);max-height:90vh;
- border:1px solid #ffffff36;border-radius:26px;padding:0;text-align:center;
- background:linear-gradient(155deg,#162450,#33458e 68%,#494d94);
- color:#fff;box-shadow:0 24px 80px #0a123e50;overflow:auto
+ position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:26px;
+ width:min(420px,92vw,62vh);width:min(420px,92vw,62dvh);height:min(620px,135.81vw,91.52vh);height:min(620px,135.81vw,91.52dvh);max-width:none;max-height:none;
+ aspect-ratio:420/620;overflow:hidden;container-type:inline-size;
+ color:#fff6db;background:#0b152c;text-align:center;box-shadow:0 25px 90px #01081988
 }
-#exam-cheer::backdrop{background:#10193670;backdrop-filter:blur(5px)}
-#exam-cheer svg{display:block;width:100%;height:auto}
-#exam-cheer h2{font-size:30px;letter-spacing:.12em;margin:20px 0 8px;color:white}
-#exam-cheer p{font-size:15px;line-height:1.85;margin:0 10px;color:#e9edff}
-#exam-cheer button{
- margin:22px 0 26px;padding:12px 32px;border:0;border-radius:24px;
- background:#ffdf9e;color:#272956;font-size:16px;font-weight:700;cursor:pointer
-}
-#exam-cheer button:focus-visible{outline:2px solid white;outline-offset:4px}
+#exam-cheer::backdrop{background:#050d23ad;backdrop-filter:blur(10px)}
 html:has(#exam-cheer[open]){overflow:hidden}
+#exam-cheer .dawn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#exam-cheer h2,#exam-cheer p,#exam-cheer .dedication{position:absolute;width:100%;margin:0;line-height:1.2}
+#exam-cheer .dedication{top:14%;font:600 13px/1.2 system-ui;font-size:3.3cqw;letter-spacing:.32em;color:#ffdc9e}
+.dedication::before,.dedication::after{content:"";display:inline-block;vertical-align:middle;width:8%;height:1px;margin:0 3%;background:#ffdc9e88}
+#exam-cheer h2{top:19%;font:700 44px/1.22 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;font-size:12.5cqw;letter-spacing:.14em;padding-left:.14em;text-shadow:0 2px 22px #ffdaa655}
+#exam-cheer h2 span{display:inline-block}
+#exam-cheer p{top:31%;font-size:14px;font-size:4cqw;line-height:1.8;letter-spacing:.1em;color:#fff9ed;text-shadow:0 1px 6px #182441}
+#exam-cheer button{
+ position:absolute;bottom:8%;left:21%;width:58%;height:9%;min-height:40px;
+ background:linear-gradient(110deg,#ffcf8c,#fff1c6 54%,#ffc689);border:1px solid #fff3c4;
+ color:#172442;border-radius:99px;font:600 16px system-ui;letter-spacing:.12em;
+ box-shadow:0 4px 30px #ffc78329;cursor:pointer;overflow:hidden
+}
+#exam-cheer button:focus-visible{outline:2px solid white;outline-offset:5px}
+#exam-cheer button:active{transform:scale(.97)}
+@media(max-height:490px){
+ #exam-cheer{width:min(94vw,540px);height:94vh;height:94dvh;border-radius:18px}
+ #exam-cheer .dedication{top:6%;font-size:12px}
+ #exam-cheer h2{top:14%;font-size:min(9vw,13vh)}
+ #exam-cheer p{top:32%;font-size:min(4vw,4.8vh);line-height:1.45}
+ #exam-cheer button{bottom:5%;height:14%}
+}
 @media(prefers-reduced-motion:no-preference){
- #exam-cheer[open]{animation:cheer-in .32s ease-out}
- #exam-cheer[open] .meteor{animation:cheer-shoot 1.5s ease-out both}
- @keyframes cheer-in{from{opacity:0;transform:translateY(14px)}}
- @keyframes cheer-shoot{from{transform:translate(120px,-55px);opacity:0}35%{opacity:1}to{transform:translate(-135px,62px);opacity:0}}
+ #exam-cheer[open]{animation:ht-arrive .45s ease-out}
+ #exam-cheer .sunrise{animation:ht-rise 2.7s cubic-bezier(.2,.7,.25,1) both}
+ #exam-cheer .clouds{animation:ht-cloud 14s ease-in-out infinite alternate}
+ #exam-cheer .stars circle:nth-child(3n){animation:ht-glow 2s ease-in-out alternate infinite}
+ #exam-cheer .stars circle:nth-child(3n+1){animation:ht-glow 2.8s ease-in-out alternate-reverse infinite}
+ #exam-cheer .glints{animation:ht-glow 1.65s ease-in-out infinite alternate}
+ #exam-cheer .reflection{animation:ht-glow 1.15s 1.2s ease-in-out infinite alternate both}
+ #exam-cheer .shoot{animation:ht-shoot 5s linear infinite both}
+ #exam-cheer .shoot:nth-child(2){animation-delay:.65s}
+ #exam-cheer .shoot:nth-child(3){animation-delay:1.6s}
+ #exam-cheer .thread{animation:ht-draw 1.7s .12s ease-out both}
+ #exam-cheer .plane{transform-origin:310px 262px;animation:ht-fly 1.7s .12s ease-out both}
+ #exam-cheer .flight{animation:ht-float 3s 1.82s ease-in-out alternate infinite}
+ #exam-cheer h2 span,#exam-cheer p{animation:ht-words .75s .22s both}
+ #exam-cheer h2 span:nth-child(2){animation-delay:.36s}
+ #exam-cheer h2 span:nth-child(3){animation-delay:.5s}
+ #exam-cheer h2 span:nth-child(4){animation-delay:.64s}
+ #exam-cheer p{animation-delay:1s}
+ #exam-cheer button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 34%,#fff9,transparent 66%);animation:ht-shine 4s 1.6s both infinite}
+ @keyframes ht-arrive{from{opacity:0;transform:scale(.94) translateY(12px)}}
+ @keyframes ht-words{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+ @keyframes ht-rise{from{transform:translateY(68px);opacity:.15}}
+ @keyframes ht-cloud{from{transform:translateX(-26px)}to{transform:translateX(22px)}}
+ @keyframes ht-glow{from{opacity:.22}to{opacity:1}}
+ @keyframes ht-shoot{0%{opacity:0;transform:translate(70px,-39px)}5%{opacity:1}19%,100%{opacity:0;transform:translate(-168px,94px)}}
+ @keyframes ht-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes ht-fly{0%{transform:translate(-385px,0) rotate(56deg)}50%{transform:translate(-175px,44px) rotate(25deg)}100%{transform:translate(0,0)}}
+ @keyframes ht-float{to{transform:translateY(-7px)}}
+ @keyframes ht-shine{0%{transform:translateX(-110%)}30%,100%{transform:translateX(110%)}}
 }
 </style>
 </head>
@@ -1094,28 +1133,63 @@ html:has(#exam-cheer[open]){overflow:hidden}
 <p class="release-info">传热学互动题库 <strong>v1.9.7</strong> · 2026.12.12<br>新增贝尔定律，补充平均射线行程公式</p>
 </main><div class="toast" id="toast" aria-live="polite"></div>
 <dialog id="exam-cheer" aria-labelledby="cheer-title" aria-describedby="cheer-note">
- <svg viewBox="0 0 360 140" aria-hidden="true">
-  <defs>
-   <linearGradient id="dawn" x2="0" y2="1">
-    <stop stop-color="#162450"/><stop offset=".52" stop-color="#696ac0"/>
-    <stop offset=".84" stop-color="#ffac95"/><stop offset="1" stop-color="#ffe9af"/>
-   </linearGradient>
-  </defs>
-  <path fill="url(#dawn)" d="M0 0H360V140H0Z"/>
-  <g fill="#fff6d9">
-   <circle cx="42" cy="50" r="1.3"/><circle cx="122" cy="24" r="1"/>
-   <circle cx="278" cy="50" r="1.5"/><circle cx="225" cy="32" r="1"/>
-   <path d="M83 29l1.5 6L90 37l-5.5 1.5L83 45l-1.5-6.5L76 37l5.5-2zM315 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
-   <path class="meteor" d="M162 62l80-35-78 38z"/>
+ <svg class="dawn" viewBox="0 0 420 620" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#070e27"/><stop offset=".46" stop-color="#1e3762"/><stop offset=".68" stop-color="#606593"/><stop offset=".85" stop-color="#ed9085"/><stop offset=".98" stop-color="#ffdf99"/>
+  </linearGradient>
+  <radialGradient id="sunlight">
+   <stop stop-color="#fffbc2"/><stop offset=".27" stop-color="#ffcd83" stop-opacity=".9"/><stop offset=".65" stop-color="#ff9c68" stop-opacity=".36"/><stop offset="1" stop-color="#ff9469" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="lake" x2="0" y2="1">
+   <stop stop-color="#fdaf88"/><stop offset=".18" stop-color="#976f85"/><stop offset=".55" stop-color="#283656"/><stop offset="1" stop-color="#0b152c"/>
+  </linearGradient>
+  <linearGradient id="trail">
+   <stop stop-color="#ffda95" stop-opacity="0"/><stop offset="1" stop-color="#fffacf"/>
+  </linearGradient>
+  <path id="spark" d="M0-8Q.5-.5 6 0Q.5.5 0 8Q-.5.5-6 0Q-.5-.5 0-8" fill="#fff3cb"/>
+ <linearGradient id="meteor-tail" x1="1" x2="0" href="#trail"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H420V430H0Z"/>
+ <g class="stars" fill="#fff5d3"></g>
+ <g class="glints">
+  <use href="#spark" x="45" y="105"/><use href="#spark" x="363" y="68"/><use href="#spark" x="383" y="206"/><use href="#spark" x="109" y="42"/>
+ </g>
+ <g stroke="url(#meteor-tail)" stroke-width="1.4" stroke-linecap="round">
+  <path class="shoot" d="M123 71L243 4"/><path class="shoot" d="M351 123L456 64"/><path class="shoot" d="M-15 286L83 232"/>
+ </g>
+ <g class="sunrise">
+  <ellipse fill="url(#sunlight)" cx="210" cy="389" rx="213" ry="136"/>
+  <circle cx="210" cy="391" r="32" fill="#fffad4"/>
+ </g>
+ <g class="clouds" fill="#ffe2af" opacity=".46">
+  <path d="M-30 328l105 1 53-3 43 2-117 4zM242 353l82-7 38 2 87-4v4zM281 320l54-4 19 1 98-9-20 6zM38 351l65 2 37-1 47 3z"/>
+ </g>
+ <path fill="#b6757e" d="M0 356l49-5 32 12 27-5 9 6 16-2 24 13 7-1 18 12 16 2 12 9 23-11 12-1 24-15 5 1 17-11 8 2 28-18 16 1 15-13 62 3V425H0Z"/>
+ <path fill="#745779" d="M0 302l19 14 8-2 12 11 7-2 29 26 6-1 13 11 20 4 10 11 19 5 11 8 35 8 13 12 54-16 18-12 8 1 16-14 14 1 25-15 5 1 28-19 7 2 26-18 17 2V425H0Z"/>
+ <path fill="#494468" d="M0 346l21 6 10 10 19-2 9 6 17 1 39 21 8-2 16 8 19 1 37 17 41-3 34-9 26-13 16-1 12-10 11 1 23-16 15 3 47-24V427H0Z"/>
+ <path fill="url(#lake)" d="M0 412H420V620H0Z"/>
+ <g class="reflection" fill="#ffdc9d">
+  <path d="M162 412h95l-32 3 20 2-69 1 28-3zM181 421l56-1-12 3h-51zM191 425h55l-45 3zM173 431l50-2 9 2-34 2zM191 436l41-2-10 4zM167 443l58-3-7 3zM196 447h49l-37 2zM178 453l50-2-9 2zM197 460l38-1-17 2zM181 467h32l-15 2z"/>
+ </g>
+ <path fill="#282e51" d="M0 370l31 3 38 17 14-1 11 6 31 5 15 8 39 5-52 4-127 8zM420 354l-21 9-29 19-25 5-28 14-32 4-35 11 170 8z"/>
+ <path fill="#101c36" d="M0 395l44 8 31 19 56 8 17 7L0 451zM420 390l-51 11-8 9-32 5-29 16-42 9 162 15z"/>
+ <path fill="#0b152c" d="M0 427l31 8 17 15 38 6 37 16 65 15 62-7 21-9 40-5 34-15 36-4 39-22V620H0Z"/>
+ <g transform="translate(42 27)">
+ <g class="flight">
+  <path class="thread" pathLength="1" d="M-50 274C126 348 239 317 311 267" fill="none" stroke="url(#trail)" stroke-width="1.4" stroke-dasharray="1"/>
+  <g class="plane">
+   <path fill="#fff3ca" d="M289 257L337 242 314 276 309 263Z"/>
+   <path fill="#dd975c" d="M309 263L302 273 303 262 337 242Z"/>
+   <path fill="#ffd592" d="M303 262L289 257 337 242Z"/>
   </g>
-  <circle cx="180" cy="119" r="48" fill="#fff1bb" opacity=".18"/>
-  <circle cx="180" cy="119" r="34" fill="#fff2c6"/>
-  <path fill="#6966a4" d="M0 105L46 88 81 108 109 103 184 134 260 104 280 107 321 85 360 98V140H0Z"/>
-  <path fill="#343f84" d="M0 101Q60 130 107 120T206 129Q263 112 298 116L360 103V140H0Z"/>
- </svg>
- <h2 id="cheer-title">考研加油！</h2>
+ </g>
+</g>
+</svg>
+ <div class="dedication">致追光的你</div>
+ <h2 id="cheer-title" aria-label="考研加油"><span>考</span><span>研</span><span>加</span><span>油</span></h2>
  <p id="cheer-note">那些反复翻过的卡片，<br>愿它们在你落笔时，一一浮现。</p>
- <button type="button">带着底气，出发！</button>
+ <button type="button">带着底气，出发 <span aria-hidden="true">→</span></button>
 </dialog>
 <dialog class="release-dialog" id="release-dialog" aria-labelledby="release-title"><div class="release-dialog-head"><div><div class="release-kicker">✦ WHAT'S NEW</div><h2 id="release-title">版本更新记录</h2><p id="release-subtitle">从最新版本到首次上线</p></div><button class="release-close" id="release-close" type="button" aria-label="关闭版本记录">×</button></div><div class="release-scroll" id="release-scroll" tabindex="0" aria-label="版本历史列表"></div><div class="release-dialog-foot"><button class="btn primary" id="release-confirm" type="button" autofocus>知道了</button></div></dialog>
 <script>
@@ -1976,6 +2050,17 @@ function showPendingRelease(){
  if(!releaseAlreadySeen())showReleaseHistory(true);
 }
 if(typeof cheer.showModal==='function'){
+ const stars=cheer.querySelector('.stars');
+ for(let i=0;i<115;i++){
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  const x=Math.random()*420,y=Math.random()*308;
+  if(y>76&&y<260&&x>42&&x<378)continue;
+  dot.setAttribute('cx',x);
+  dot.setAttribute('cy',y);
+  dot.setAttribute('r',.35+Math.random()*.95);
+  dot.setAttribute('opacity',.25+Math.random()*.65);
+  stars.append(dot);
+ }
  cheer.querySelector('button').addEventListener('click',()=>cheer.close());
  cheer.addEventListener('close',showPendingRelease,{once:true});
  cheer.showModal();
